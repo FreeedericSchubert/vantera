@@ -414,7 +414,7 @@ impl App {
 
     pub(super) fn open_afm_dialog(&mut self) {
         if let Some(p) = rfd::FileDialog::new()
-            .add_filter("AFM height maps", &["spm", "001", "002", "003", "004", "gwy", "gsf", "ibw", "jpk", "jpk-qi-image", "sxm", "txt", "csv", "dat", "asc", "xyz", "tif", "tiff", "png"])
+            .add_filter("AFM height maps", &["spm", "001", "002", "003", "004", "gwy", "gsf", "ibw", "h5", "jpk", "jpk-qi-image", "sxm", "txt", "csv", "dat", "asc", "xyz", "tif", "tiff", "png"])
             .add_filter("All files", &["*"])
             .pick_file()
         {
