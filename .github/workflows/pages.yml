@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install marimo==0.25.2
+      - run: pip install marimo==0.25.2 uv  # the wasm export needs uv
       - name: Export notebook
         run: |
           marimo export html-wasm site/notebook.py -o _site --mode run --no-show-code
