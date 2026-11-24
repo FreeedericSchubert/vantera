@@ -224,7 +224,7 @@ cargo build --release</code></pre></div>
   <div class="wrap">
     <p>Screenshot data: Zenodo records 10.5281/zenodo.5866629 (MoS₂ Raman) and 10.5281/zenodo.1312844 (hBN AFM), both CC BY 4.0.</p>
     <p>Vantera is research software. Check fitted values against your own judgement before you publish them.</p>
-    <p>License: LICENSE_PLACEHOLDER</p>
+    <p>License: <a href="https://github.com/OWNER/vantera/blob/main/LICENSE" data-repo-path="blob/main/LICENSE">MIT</a></p>
   </div>
 </footer>
 <script>
@@ -232,6 +232,7 @@ cargo build --release</code></pre></div>
   const REPO = "OWNER/vantera";
   document.querySelectorAll("[data-repo]").forEach(a => a.href = "https://github.com/" + REPO);
   document.querySelectorAll("[data-repo-releases]").forEach(a => a.href = "https://github.com/" + REPO + "/releases/latest");
+  document.querySelectorAll("[data-repo-path]").forEach(a => a.href = "https://github.com/" + REPO + "/" + a.dataset.repoPath);
 </script>
 </body>
 </html>

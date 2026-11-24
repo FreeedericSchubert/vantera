@@ -303,7 +303,7 @@ cargo build --release
 Screenshot data: Zenodo records [10.5281/zenodo.5866629](https://doi.org/10.5281/zenodo.5866629) (MoS₂ Raman)
 and [10.5281/zenodo.1312844](https://doi.org/10.5281/zenodo.1312844) (hBN AFM), both CC BY 4.0.
 Vantera is research software. Check fitted values against your own judgement before you publish them.
-License: LICENSE_PLACEHOLDER
+License: [MIT](https://github.com/{REPO}/blob/main/LICENSE)
 """
     )
     return

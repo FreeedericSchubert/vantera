@@ -10,7 +10,7 @@ version: "0.2.1"
 date-released: "2026-11-24"
 repository-code: "https://github.com/OWNER/vantera"
 url: "https://OWNER.github.io/vantera"
-license: "LICENSE_SPDX_PLACEHOLDER"
+license: "MIT"
 keywords:
   - Raman spectroscopy
   - photoluminescence

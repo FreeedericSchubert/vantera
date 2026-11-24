@@ -6,6 +6,7 @@ rust-version = "1.95"
 description = "Analysis software for 2D materials: Raman, PL, XPS and AFM"
 repository = "https://github.com/OWNER/vantera"
 readme = "README.md"
+license = "MIT"
 keywords = ["raman", "spectroscopy", "afm", "xps", "fitting"]
 categories = ["science"]
 

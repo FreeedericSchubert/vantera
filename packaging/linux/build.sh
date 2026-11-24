@@ -46,6 +46,7 @@ install -m 644 "$here/vantera-mime.xml" "$stage/share/mime/packages/vantera.xml"
 install -m 755 "$here/install.sh" "$stage/install.sh"
 install -m 755 "$here/uninstall.sh" "$stage/uninstall.sh"
 install -m 644 "$here/README.txt" "$stage/README.txt"
+install -m 644 "$root/LICENSE" "$stage/LICENSE"
 
 echo "==> Packing $name.tar.gz"
 tar -C "$dist" -czf "$dist/$name.tar.gz" "$name"
@@ -57,6 +58,7 @@ if command -v dpkg-deb >/dev/null; then
     mkdir -p "$deb/DEBIAN" "$deb/usr/bin" "$deb/usr/share"
     install -m 755 "$bin" "$deb/usr/bin/vantera"
     cp -r "$stage/share/." "$deb/usr/share/"
+    install -D -m 644 "$root/LICENSE" "$deb/usr/share/doc/vantera/copyright"
     size="$(du -sk "$deb/usr" | cut -f1)"
     sed -e "s/@VERSION@/$version/" -e "s/@ARCH@/$debarch/" -e "s/@SIZE@/$size/" \
         "$here/deb-control" > "$deb/DEBIAN/control"

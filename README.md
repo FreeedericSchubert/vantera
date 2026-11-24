@@ -68,6 +68,6 @@ The screenshots use public datasets: Zenodo records
 [10.5281/zenodo.1312844](https://doi.org/10.5281/zenodo.1312844) (hBN AFM), both CC BY 4.0.
 
 ## License
-LICENSE_PLACEHOLDER
+MIT, see [LICENSE](LICENSE).
 
 Vantera is research software. Check fitted values against your own judgement before you publish them.
