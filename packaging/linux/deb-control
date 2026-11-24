@@ -1,0 +1,12 @@
+Package: vantera
+Version: @VERSION@
+Section: science
+Priority: optional
+Architecture: @ARCH@
+Installed-Size: @SIZE@
+Depends: libc6, libxkbcommon0, libgl1 | libvulkan1
+Recommends: libxkbcommon-x11-0, libx11-6, libwayland-client0, xdg-desktop-portal
+Maintainer: Vantera packager <packager@localhost>
+Description: Data analysis and graphing with spectroscopy tools
+ Workbooks, graphs, curve fitting, statistics and spectroscopy analysis
+ (Raman, photoluminescence, spectral maps, advanced peak fitting, XPS).

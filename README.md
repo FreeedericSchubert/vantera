@@ -1,0 +1,73 @@
+# Vantera
+
+Analysis software for 2D materials. Vantera brings Raman, photoluminescence, XPS and AFM analysis
+into one desktop app: open a folder of spectra or a height image, run the analysis, and get the
+fits, tables and figures ready for a paper.
+
+**Website:** https://OWNER.github.io/vantera · **Downloads:** [releases](https://github.com/OWNER/vantera/releases/latest)
+
+![Raman fits of a MoS₂ monolayer and pyramid](site/public/raman.png)
+
+## What it does
+- **Raman:** two-mode Voigt fits (E2g/A1g, E′/A1′, G/2D) with presets for MoS₂, WS₂, MoSe₂, WSe₂,
+  graphene and hBN; galleries and overlays; strain and doping from peak shifts; Raman maps.
+- **Photoluminescence:** trion / A / B exciton deconvolution; wavelength files converted to energy
+  with the λ²/hc Jacobian; X axis in eV, nm, cm⁻¹ or meV.
+- **Advanced fitting:** Gaussian, Lorentzian, Voigt, pseudo-Voigt, Fano and asymmetric shapes;
+  polynomial, ALS, airPLS, spline and Shirley baselines; shared and linked parameters; standard
+  errors, confidence intervals, AIC/BIC and bootstrap.
+- **XPS:** VAMAS (.vms) import, Shirley background, doublet fits, atomic % and charge correction.
+- **AFM and optical:** Gwyddion, Asylum, Bruker, JPK and Nanonis files; levelling, grains, flake
+  thickness, step heights and 3D views; optical contrast.
+- **Graphs and data:** workbooks with formulas and statistics, PNG/SVG export at any size,
+  colour-blind-safe colours by default (Okabe–Ito lines, Cividis maps).
+
+The numerical methods and every default value are listed in [MECHANICS.md](MECHANICS.md).
+
+## Install
+**Debian / Ubuntu:** download `vantera_<version>_amd64.deb` from the releases page, then
+```bash
+sudo apt install ./vantera_<version>_amd64.deb
+```
+
+**Any Linux (x86_64):** download `vantera-<version>-linux-x86_64.tar.gz`, then
+```bash
+tar xzf vantera-<version>-linux-x86_64.tar.gz
+cd vantera-<version>-linux-x86_64
+./install.sh
+```
+`./install.sh` installs for your user only and needs no password; `./uninstall.sh` removes it.
+
+**From source:** needs Rust 1.95 or newer.
+```bash
+git clone https://github.com/OWNER/vantera
+cd vantera
+cargo build --release
+./target/release/vantera
+```
+Linux packages are built with `packaging/linux/build.sh`; a macOS build script is in
+`packaging/macos/` (untested, unsigned). See [docs/PACKAGING.md](docs/PACKAGING.md).
+
+## Development
+```bash
+cargo test --release
+cargo clippy --release
+```
+The GitHub Actions workflows run the tests, clippy and `cargo audit` on every push
+(`.github/workflows/ci.yml`), build the release files when a `v*` tag is pushed (`release.yml`)
+and publish the website, a [marimo](https://marimo.io) notebook in `site/notebook.py`, to GitHub
+Pages (`pages.yml`).
+
+## Citing
+If you use Vantera in published work, please cite it; see [CITATION.cff](CITATION.cff)
+(GitHub shows it under "Cite this repository").
+
+## Screenshot data
+The screenshots use public datasets: Zenodo records
+[10.5281/zenodo.5866629](https://doi.org/10.5281/zenodo.5866629) (MoS₂ Raman) and
+[10.5281/zenodo.1312844](https://doi.org/10.5281/zenodo.1312844) (hBN AFM), both CC BY 4.0.
+
+## License
+LICENSE_PLACEHOLDER
+
+Vantera is research software. Check fitted values against your own judgement before you publish them.

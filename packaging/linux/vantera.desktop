@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Vantera
+GenericName=Data Analysis and Graphing
+Comment=Workbooks, graphs, curve fitting and spectroscopy analysis (Raman, PL, XPS)
+Exec=vantera %F
+Icon=vantera
+Terminal=false
+Categories=Science;DataVisualization;Chemistry;Physics;
+Keywords=plot;graph;fit;spectrum;Raman;XPS;photoluminescence;
+MimeType=application/x-vantera-project;text/csv;text/plain;
+StartupWMClass=vantera

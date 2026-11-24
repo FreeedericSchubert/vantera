@@ -1,0 +1,20 @@
+[package]
+name = "vantera"
+version = "0.2.1"
+edition = "2024"
+rust-version = "1.95"
+description = "Analysis software for 2D materials: Raman, PL, XPS and AFM"
+repository = "https://github.com/OWNER/vantera"
+readme = "README.md"
+keywords = ["raman", "spectroscopy", "afm", "xps", "fitting"]
+categories = ["science"]
+
+[dependencies]
+ab_glyph = "0.2.32"
+eframe = "0.37.0"
+epaint_default_fonts = "0.37.0"
+hdf5-reader = "0.13.0"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "tiff", "bmp"] }
+rfd = "0.17.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Vantera in published work, please cite it as below."
+title: "Vantera: analysis software for 2D materials"
+type: software
+authors:
+  - family-names: "AUTHOR_FAMILY_NAME"
+    given-names: "AUTHOR_GIVEN_NAMES"
+    affiliation: "AFFILIATION_PLACEHOLDER"
+version: "0.2.1"
+date-released: "2026-11-24"
+repository-code: "https://github.com/OWNER/vantera"
+url: "https://OWNER.github.io/vantera"
+license: "LICENSE_SPDX_PLACEHOLDER"
+keywords:
+  - Raman spectroscopy
+  - photoluminescence
+  - XPS
+  - AFM
+  - 2D materials
+  - curve fitting

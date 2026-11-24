@@ -1,0 +1,7 @@
+/target
+/testdata
+/dist
+/.claude
+/_site
+/shots
+__pycache__/

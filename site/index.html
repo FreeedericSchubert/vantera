@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vantera</title>
+<meta name="description" content="Vantera: a desktop app for Raman, PL, XPS and AFM analysis of 2D materials. Fits, maps, height images and publication graphs in one window.">
+<link rel="icon" href="public/icon.png">
+<style>
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --text: #16191f; --muted: #5b6372; --line: #e3e6eb;
+  --accent: #2f6fdf; --accent-soft: #e8effc; --code: #eef0f4;
+  --max: 1120px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151b; --panel: #1a1e26; --text: #e7e9ee; --muted: #9aa3b2; --line: #2a303b;
+    --accent: #6f9cf0; --accent-soft: #1f2a3f; --code: #232833;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+.brand { font-weight: 650; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.brand::before { content: "◆"; color: var(--accent); }
+nav { display: flex; gap: 18px; margin-left: auto; font-size: 15px; }
+nav a { color: var(--muted); }
+.hero { padding-top: 64px; padding-bottom: 32px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
+.hero p.lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+.hero img { width: 100%; height: auto; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+  border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { text-decoration: none; filter: brightness(1.05); }
+.small { font-size: 14px; color: var(--muted); }
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+section h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+section > .wrap > p.sub { color: var(--muted); margin: 0 0 32px; max-width: 46em; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.card h3 { margin: 0 0 8px; font-size: 17px; }
+.card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.card li { margin: 3px 0; }
+.shot { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin: 0 0 48px; }
+.shot:last-child { margin-bottom: 0; }
+.shot.flip > figure { order: 2; }
+.shot figure { margin: 0; }
+.shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.shot h3 { font-size: 21px; margin: 0 0 10px; }
+.shot p { color: var(--muted); margin: 0 0 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+tr:last-child td { border-bottom: 0; }
+code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 8px 0 16px; }
+pre code { background: none; padding: 0; }
+.dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+footer p { margin: 4px 0; }
+@media (max-width: 860px) {
+  .hero, .shot { grid-template-columns: 1fr; }
+  .shot.flip > figure { order: 0; }
+  .grid, .dl { grid-template-columns: 1fr; }
+  nav { display: none; }
+  .hero { padding-top: 36px; }
+  table { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Vantera</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#tour">Tour</a>
+      <a href="#formats">File formats</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Analysis software for 2D materials</h1>
+      <p class="lead">Vantera brings Raman, photoluminescence, XPS and AFM analysis into one desktop app.
+        Open a folder of spectra or a height image, run the analysis, and get the fits, tables and figures ready for a paper.</p>
+      <div class="btns">
+        <a class="btn primary" href="#download">Download for Linux</a>
+        <a class="btn" data-repo href="https://github.com/OWNER/vantera">Source code</a>
+      </div>
+      <p class="small" style="margin-top:14px">Version 0.2.1 · Linux (x86_64) · macOS build script included</p>
+    </div>
+    <img src="public/hero3d.png" width="1500" height="1000" alt="3D view of an AFM height map of hBN flakes, rendered by Vantera">
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="sub">The analyses are built around the questions you ask of TMD, graphene and hBN samples: layer number, strain, doping, thickness and composition.</p>
+      <div class="grid">
+        <div class="card"><h3>Raman</h3><ul>
+          <li>Two-mode Voigt fits (E2g/A1g, E′/A1′, G/2D) with presets for MoS₂, WS₂, MoSe₂, WSe₂, graphene and hBN</li>
+          <li>Galleries, overlays and stacked plots against a reference</li>
+          <li>Strain and doping from peak shifts</li>
+          <li>Raman maps with ratio and position images</li></ul></div>
+        <div class="card"><h3>Photoluminescence</h3><ul>
+          <li>Trion / A / B exciton deconvolution with Lorentzians</li>
+          <li>Wavelength files converted to energy with the λ²/hc Jacobian</li>
+          <li>Trion/A ratios and bound checks on every parameter</li>
+          <li>X axis in eV, nm, cm⁻¹ or meV</li></ul></div>
+        <div class="card"><h3>Advanced fitting</h3><ul>
+          <li>Gaussian, Lorentzian, Voigt, pseudo-Voigt, Fano and asymmetric shapes</li>
+          <li>Polynomial, ALS, airPLS, spline and Shirley baselines</li>
+          <li>Shared, fixed and linked parameters, global fits</li>
+          <li>Standard errors, confidence intervals, AIC/BIC and bootstrap</li></ul></div>
+        <div class="card"><h3>XPS</h3><ul>
+          <li>Reads VAMAS (.vms) files block by block</li>
+          <li>Shirley background and doublet fits</li>
+          <li>Atomic % from your own sensitivity-factor table</li>
+          <li>Charge correction to a reference line</li></ul></div>
+        <div class="card"><h3>AFM and optical</h3><ul>
+          <li>Plane and line levelling, grain detection and flake thickness</li>
+          <li>Height profiles with automatic step height</li>
+          <li>Smooth 3D surfaces, exported from the view you set</li>
+          <li>Optical contrast with a fitted background for vignetting</li></ul></div>
+        <div class="card"><h3>Graphs and data</h3><ul>
+          <li>Workbooks with formulas, statistics and linear fits</li>
+          <li>Line, scatter, column, contour and map plots</li>
+          <li>Export as PNG or SVG at any size</li>
+          <li>Projects keep data, graphs and reports together</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tour">
+    <div class="wrap">
+      <h2>A short tour</h2>
+      <p class="sub">All screenshots use public datasets (credited below).</p>
+
+      <div class="shot">
+        <figure><img src="public/raman.png" width="1200" height="750" loading="lazy" alt="Raman overlay of a MoS2 monolayer and a MoS2 pyramid with Voigt fits">
+          <figcaption>MoS₂ monolayer and pyramid: E2g and A1g fitted, peak positions and widths labelled.</figcaption></figure>
+        <div><h3>Raman in one click</h3>
+          <p>Choose your spectra, and Vantera picks the material from the file names or from the strongest Raman line. It fits both modes and reports the positions, widths and their uncertainties.</p>
+          <p>A peak that ends up at the edge of its window is flagged, so a wrong preset can't go unnoticed.</p></div>
+      </div>
+
+      <div class="shot flip">
+        <figure><img src="public/gallery.png" width="1200" height="750" loading="lazy" alt="Gallery of Raman fits, one panel per spectrum">
+          <figcaption>One panel per spectrum, normalised for comparison.</figcaption></figure>
+        <div><h3>Galleries and tables</h3>
+          <p>Every run writes its numbers to a workbook and its figures to graphs you can restyle. Results stay with the project, so you can repeat an analysis months later.</p></div>
+      </div>
+
+      <div class="shot">
+        <figure><img src="public/afm2d.png" width="1200" height="750" loading="lazy" alt="AFM height map with detected grains and a height profile">
+          <figcaption>hBN flakes: grains outlined, profile with an automatic step height.</figcaption></figure>
+        <div><h3>AFM thickness</h3>
+          <p>Gwyddion, Asylum, Bruker, JPK and Nanonis files open directly. Vantera levels the map, finds the flakes and measures their height against the substrate.</p></div>
+      </div>
+
+      <div class="shot flip">
+        <figure><img src="public/afm3d.png" width="1200" height="750" loading="lazy" alt="Smooth 3D view of the AFM map with turn and tilt controls">
+          <figcaption>Turn, tilt and height scale set by hand or by dragging.</figcaption></figure>
+        <div><h3>3D views for figures</h3>
+          <p>Drag the surface to the angle you want and export it at up to 12000 px. You can choose a smooth surface, interpolated between the measured points, or the raw triangle mesh.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats">
+    <div class="wrap">
+      <h2>File formats</h2>
+      <p class="sub">Open a single file or a whole folder. Instrument metadata such as the laser line is read when the file has it.</p>
+      <table>
+        <tr><th>Data</th><th>Formats</th></tr>
+        <tr><td>Spectra and tables</td><td><code>.txt</code> <code>.csv</code> <code>.tsv</code> <code>.dat</code> <code>.asc</code> <code>.prn</code> <code>.xyz</code>, two-column and multi-column, with or without headers</td></tr>
+        <tr><td>XPS</td><td>VAMAS <code>.vms</code></td></tr>
+        <tr><td>AFM / SPM</td><td>Gwyddion <code>.gwy</code> <code>.gsf</code>, Asylum <code>.ibw</code> <code>.h5</code>, Bruker <code>.spm</code> <code>.001</code>…, JPK <code>.jpk</code>, Nanonis <code>.sxm</code></td></tr>
+        <tr><td>Images</td><td><code>.tif</code> <code>.png</code> <code>.jpg</code> <code>.bmp</code></td></tr>
+        <tr><td>Export</td><td>PNG and SVG figures, CSV tables, Vantera projects</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="sub">Vantera is a single program that needs no other installation. All files are on the <a data-repo-releases href="https://github.com/OWNER/vantera/releases/latest">releases page</a>.</p>
+      <div class="dl">
+        <div class="card"><h3>Debian / Ubuntu</h3>
+          <p class="small">Package <code>vantera_0.2.1_amd64.deb</code></p>
+          <pre><code>sudo apt install ./vantera_0.2.1_amd64.deb</code></pre></div>
+        <div class="card"><h3>Any Linux</h3>
+          <p class="small">Archive <code>vantera-0.2.1-linux-x86_64.tar.gz</code>. Run it from the folder, or install it for your user without a password:</p>
+          <pre><code>tar xzf vantera-0.2.1-linux-x86_64.tar.gz
+cd vantera-0.2.1-linux-x86_64
+./install.sh</code></pre></div>
+        <div class="card"><h3>From source</h3>
+          <p class="small">Needs Rust 1.95 or newer. Also the way to build for macOS (<code>packaging/macos/build.sh</code>).</p>
+          <pre><code>git clone https://github.com/OWNER/vantera
+cd vantera
+cargo build --release</code></pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Screenshot data: Zenodo records 10.5281/zenodo.5866629 (MoS₂ Raman) and 10.5281/zenodo.1312844 (hBN AFM), both CC BY 4.0.</p>
+    <p>Vantera is research software. Check fitted values against your own judgement before you publish them.</p>
+    <p>License: LICENSE_PLACEHOLDER</p>
+  </div>
+</footer>
+<script>
+  // one place to set the GitHub repository
+  const REPO = "OWNER/vantera";
+  document.querySelectorAll("[data-repo]").forEach(a => a.href = "https://github.com/" + REPO);
+  document.querySelectorAll("[data-repo-releases]").forEach(a => a.href = "https://github.com/" + REPO + "/releases/latest");
+</script>
+</body>
+</html>

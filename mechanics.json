@@ -1,0 +1,1148 @@
+{
+ "version": 1,
+ "values": [
+  {
+   "name": "fit algorithm",
+   "group": "fitting",
+   "value": "Levenberg-Marquardt",
+   "source": "default setting"
+  },
+  {
+   "name": "initial lambda",
+   "group": "fitting",
+   "value": 0.001,
+   "source": "default setting"
+  },
+  {
+   "name": "lambda increase factor",
+   "group": "fitting",
+   "value": 10.0,
+   "source": "default setting"
+  },
+  {
+   "name": "lambda decrease factor",
+   "group": "fitting",
+   "value": 0.1,
+   "source": "default setting"
+  },
+  {
+   "name": "lambda limit",
+   "group": "fitting",
+   "value": 1e+40,
+   "source": "default setting"
+  },
+  {
+   "name": "max consecutive failed steps",
+   "group": "fitting",
+   "value": 40,
+   "source": "default setting"
+  },
+  {
+   "name": "tolerance",
+   "group": "fitting",
+   "value": 1e-09,
+   "source": "default setting"
+  },
+  {
+   "name": "max iterations",
+   "group": "fitting",
+   "value": 100,
+   "source": "default setting"
+  },
+  {
+   "name": "derivative step",
+   "group": "fitting",
+   "value": 0.005,
+   "source": "default setting"
+  },
+  {
+   "name": "min derivative step",
+   "group": "fitting",
+   "value": 5e-30,
+   "source": "default setting"
+  },
+  {
+   "name": "max derivative step",
+   "group": "fitting",
+   "value": 5e+30,
+   "source": "default setting"
+  },
+  {
+   "name": "errors scaled with reduced chi-square",
+   "group": "fitting",
+   "value": true,
+   "source": "default setting"
+  },
+  {
+   "name": "fit curve points",
+   "group": "fitting",
+   "value": 60,
+   "source": "default setting"
+  },
+  {
+   "name": "Gauss formula",
+   "group": "fit functions",
+   "value": "y0 + (A/(w*sqrt(pi/2)))*exp(-2*((x-xc)/w)^2)",
+   "source": "standard function definition"
+  },
+  {
+   "name": "Gauss width guess factor",
+   "group": "fit functions",
+   "value": 0.85,
+   "source": "standard function definition"
+  },
+  {
+   "name": "Lorentz formula",
+   "group": "fit functions",
+   "value": "y0 + (2*A/pi)*(w/(4*(x-xc)^2 + w^2))",
+   "source": "standard function definition"
+  },
+  {
+   "name": "Lorentz area guess factor",
+   "group": "fit functions",
+   "value": 1.57,
+   "source": "standard function definition"
+  },
+  {
+   "name": "Line slope guess factor",
+   "group": "fit functions",
+   "value": 0.99,
+   "source": "standard function definition"
+  },
+  {
+   "name": "ExpDec1 formula",
+   "group": "fit functions",
+   "value": "A1*exp(-x/t1) + y0",
+   "source": "standard function definition"
+  },
+  {
+   "name": "ExpDec2 formula",
+   "group": "fit functions",
+   "value": "A1*exp(-x/t1) + A2*exp(-x/t2) + y0",
+   "source": "standard function definition"
+  },
+  {
+   "name": "ExpGro1 formula",
+   "group": "fit functions",
+   "value": "A1*exp(x/t1) + y0",
+   "source": "standard function definition"
+  },
+  {
+   "name": "Boltzmann formula",
+   "group": "fit functions",
+   "value": "A2 + (A1-A2)/(1 + exp((x-x0)/dx))",
+   "source": "standard function definition"
+  },
+  {
+   "name": "Allometric1 formula",
+   "group": "fit functions",
+   "value": "a*x^b",
+   "source": "standard function definition"
+  },
+  {
+   "name": "Hill formula",
+   "group": "fit functions",
+   "value": "Vmax*x^n/(k^n+x^n)",
+   "source": "standard function definition"
+  },
+  {
+   "name": "Logistic formula",
+   "group": "fit functions",
+   "value": "A2 + (A1-A2)/(1 + (x/x0)^p)",
+   "source": "standard function definition"
+  },
+  {
+   "name": "Sine formula",
+   "group": "fit functions",
+   "value": "y0+A*sin(pi*(x-xc)/w)",
+   "source": "standard function definition"
+  },
+  {
+   "name": "Parabola formula",
+   "group": "fit functions",
+   "value": "A + B*x + C*x^2",
+   "source": "standard function definition"
+  },
+  {
+   "name": "Line formula",
+   "group": "fit functions",
+   "value": "A + B*x",
+   "source": "standard function definition"
+  },
+  {
+   "name": "statistics outputs",
+   "group": "statistics",
+   "value": "N, Mean, SD, SE of Mean, Sum, Minimum, Median, Maximum",
+   "source": "standard definition"
+  },
+  {
+   "name": "SD denominator",
+   "group": "statistics",
+   "value": "n-1",
+   "source": "standard definition"
+  },
+  {
+   "name": "line color 1",
+   "group": "graph",
+   "value": "#000000",
+   "source": "Okabe–Ito colour-blind-safe palette"
+  },
+  {
+   "name": "line color 2",
+   "group": "graph",
+   "value": "#0072B2",
+   "source": "Okabe–Ito colour-blind-safe palette"
+  },
+  {
+   "name": "line color 3",
+   "group": "graph",
+   "value": "#D55E00",
+   "source": "Okabe–Ito colour-blind-safe palette"
+  },
+  {
+   "name": "line color 4",
+   "group": "graph",
+   "value": "#009E73",
+   "source": "Okabe–Ito colour-blind-safe palette"
+  },
+  {
+   "name": "new workbook rows",
+   "group": "worksheet",
+   "value": 32,
+   "estimated": true
+  },
+  {
+   "name": "import header lines",
+   "group": "import",
+   "value": "Long Name = line 1, Units = line 2, Comments = lines 3-15",
+   "source": "default setting"
+  },
+  {
+   "name": "axis title format",
+   "group": "graph",
+   "value": "Long Name (Units)",
+   "estimated": true
+  },
+  {
+   "name": "bar fill color 1",
+   "group": "graph",
+   "value": "#F3CF80",
+   "source": "Okabe–Ito colour-blind-safe palette"
+  },
+  {
+   "name": "bar fill color 2",
+   "group": "graph",
+   "value": "#AAD9F4",
+   "source": "Okabe–Ito colour-blind-safe palette"
+  },
+  {
+   "name": "bar fill color 3",
+   "group": "graph",
+   "value": "#80CEB9",
+   "source": "Okabe–Ito colour-blind-safe palette"
+  },
+  {
+   "name": "bar fill color 4",
+   "group": "graph",
+   "value": "#F7F1A0",
+   "source": "Okabe–Ito colour-blind-safe palette"
+  },
+  {
+   "name": "symbol order",
+   "group": "graph",
+   "value": "circle, square, up triangle, down triangle, diamond",
+   "estimated": true
+  },
+  {
+   "name": "auto axis padding",
+   "group": "graph",
+   "value": 0.05,
+   "estimated": true
+  },
+  {
+   "name": "window look",
+   "group": "ui",
+   "value": "modern light theme with tabs, a sidebar and an accent blue",
+   "source": "default setting"
+  },
+  {
+   "name": "multi-peak duplicated parameters",
+   "group": "fit functions",
+   "value": "xc, w, A per peak; shared y0",
+   "source": "standard function definition"
+  },
+  {
+   "name": "max peaks per fit",
+   "group": "fit functions",
+   "value": 12,
+   "estimated": true
+  },
+  {
+   "name": "contour colour levels",
+   "group": "graph",
+   "value": 10,
+   "estimated": true,
+   "note": "estimated"
+  },
+  {
+   "name": "contour palette",
+   "group": "graph",
+   "value": "Cividis",
+   "source": "default setting"
+  },
+  {
+   "name": "contour max columns",
+   "group": "graph",
+   "value": 400,
+   "estimated": true
+  },
+  {
+   "name": "folder import file types",
+   "group": "import",
+   "value": "csv, txt, dat, tsv, asc, prn, xy",
+   "estimated": true
+  },
+  {
+   "name": "SE of mean",
+   "group": "statistics",
+   "value": "SD / sqrt(N)",
+   "source": "standard definition"
+  },
+  {
+   "name": "SD with one value",
+   "group": "statistics",
+   "value": "missing",
+   "source": "standard definition"
+  },
+  {
+   "name": "median method",
+   "group": "statistics",
+   "value": "weighted average at x(n+1)p (Interpolate=0)",
+   "source": "standard definition"
+  },
+  {
+   "name": "peak local points",
+   "group": "fit functions",
+   "value": 2,
+   "source": "standard function definition"
+  },
+  {
+   "name": "contour colour table size",
+   "group": "graph",
+   "value": 256,
+   "source": "default setting"
+  },
+  {
+   "name": "step accepted only if chi2 strictly drops",
+   "group": "fitting",
+   "value": true,
+   "source": "default setting"
+  },
+  {
+   "name": "lambda reset after giving up",
+   "group": "fitting",
+   "value": 0.001,
+   "source": "default setting"
+  },
+  {
+   "name": "min points for local-maximum peak search",
+   "group": "fitting",
+   "value": 6,
+   "source": "default setting"
+  },
+  {
+   "name": "coefficient of variation",
+   "group": "statistics",
+   "value": "SD/Mean",
+   "source": "standard definition"
+  },
+  {
+   "name": "cm-1 per eV",
+   "group": "spectroscopy",
+   "value": 8065.543937,
+   "source": "pipeline.py:154"
+  },
+  {
+   "name": "Raman prominence",
+   "group": "spectroscopy",
+   "value": 15,
+   "source": "pipeline.py:84-102"
+  },
+  {
+   "name": "Raman peak distance",
+   "group": "spectroscopy",
+   "value": 5,
+   "source": "pipeline.py:84-102"
+  },
+  {
+   "name": "Raman full range",
+   "group": "spectroscopy",
+   "value": "100 to 900",
+   "source": "pipeline.py:84-102"
+  },
+  {
+   "name": "Raman overlay range",
+   "group": "spectroscopy",
+   "value": "350 to 450",
+   "source": "pipeline.py:84-102"
+  },
+  {
+   "name": "Raman background percentile",
+   "group": "spectroscopy",
+   "value": 10,
+   "source": "pipeline.py:506-536"
+  },
+  {
+   "name": "E2g window",
+   "group": "spectroscopy",
+   "value": "379 to 392",
+   "source": "pipeline.py:84-102"
+  },
+  {
+   "name": "A1g window",
+   "group": "spectroscopy",
+   "value": "398 to 412",
+   "source": "pipeline.py:84-102"
+  },
+  {
+   "name": "LA(M) line",
+   "group": "spectroscopy",
+   "value": 227,
+   "source": "pipeline.py:1817"
+  },
+  {
+   "name": "Si band",
+   "group": "spectroscopy",
+   "value": "510 to 530",
+   "source": "pipeline.py:1851"
+  },
+  {
+   "name": "PL fit range eV",
+   "group": "spectroscopy",
+   "value": "1.75 to 2.15",
+   "source": "pipeline.py:105-142"
+  },
+  {
+   "name": "PL plot range eV",
+   "group": "spectroscopy",
+   "value": "1.65 to 2.2",
+   "source": "pipeline.py:105-142"
+  },
+  {
+   "name": "PL centre tolerance eV",
+   "group": "spectroscopy",
+   "value": 0.015,
+   "source": "pipeline.py:105-142"
+  },
+  {
+   "name": "PL wide tolerance eV",
+   "group": "spectroscopy",
+   "value": 0.03,
+   "source": "pl_bounds_check.py"
+  },
+  {
+   "name": "PL R2 target",
+   "group": "spectroscopy",
+   "value": 0.995,
+   "source": "pipeline.py:709-807"
+  },
+  {
+   "name": "PL retries",
+   "group": "spectroscopy",
+   "value": 8,
+   "source": "pipeline.py:709-807"
+  },
+  {
+   "name": "PL perturbation",
+   "group": "spectroscopy",
+   "value": 0.15,
+   "source": "pipeline.py:709-807"
+  },
+  {
+   "name": "PL peak centres eV",
+   "group": "spectroscopy",
+   "value": "1.84, 1.89, 2.02",
+   "source": "pipeline.py:105-142"
+  },
+  {
+   "name": "at-limit centre eV",
+   "group": "spectroscopy",
+   "value": 0.0002,
+   "source": "pl_bounds_check.py"
+  },
+  {
+   "name": "at-limit FWHM eV",
+   "group": "spectroscopy",
+   "value": 0.0005,
+   "source": "pl_bounds_check.py"
+  },
+  {
+   "name": "template scale seed",
+   "group": "spectroscopy",
+   "value": 0.05,
+   "source": "ptcdi_series.py"
+  },
+  {
+   "name": "template offset below eV",
+   "group": "spectroscopy",
+   "value": 1.8,
+   "source": "ptcdi_series.py"
+  },
+  {
+   "name": "sharp-line window eV",
+   "group": "spectroscopy",
+   "value": "2.03 to 2.2",
+   "source": "pipeline.py:1001-1017"
+  },
+  {
+   "name": "sharp-line median cm-1",
+   "group": "spectroscopy",
+   "value": 100,
+   "source": "pipeline.py:1001-1017"
+  },
+  {
+   "name": "map LA window",
+   "group": "spectroscopy",
+   "value": "210 to 230",
+   "source": "la_maps.py"
+  },
+  {
+   "name": "map Si window",
+   "group": "spectroscopy",
+   "value": "510 to 530",
+   "source": "la_maps.py"
+  },
+  {
+   "name": "map levels",
+   "group": "spectroscopy",
+   "value": 40,
+   "source": "la_maps.py"
+  },
+  {
+   "name": "map max ticks",
+   "group": "spectroscopy",
+   "value": 7,
+   "source": "la_maps.py"
+  },
+  {
+   "name": "spectroscopy iteration cap",
+   "group": "spectroscopy",
+   "value": 1000,
+   "estimated": true
+  },
+  {
+   "name": "default laser nm",
+   "group": "spectroscopy",
+   "value": 532,
+   "estimated": true
+  },
+  {
+   "name": "map contour sub-cells",
+   "group": "spectroscopy",
+   "value": 6,
+   "estimated": true
+  },
+  {
+   "name": "map contour lines shown when on",
+   "group": "spectroscopy",
+   "value": 10,
+   "estimated": true
+  },
+  {
+   "name": "map contour lines by default",
+   "group": "spectroscopy",
+   "value": false,
+   "source": "la_maps.py (contourf only)"
+  },
+  {
+   "name": "map default palette",
+   "group": "spectroscopy",
+   "value": "Cividis",
+   "source": "la_maps.py"
+  },
+  {
+   "name": "map palette presets",
+   "group": "spectroscopy",
+   "value": "Viridis, Turbo, Plasma, Inferno, Magma, Cividis, Greys, Coolwarm, Jet (table approximations of matplotlib)",
+   "estimated": true
+  },
+  {
+   "name": "map shared colour scale",
+   "group": "spectroscopy",
+   "value": "global minimum to the next doubling tick above the maximum, per quantity across all maps",
+   "source": "la_maps.py"
+  },
+  {
+   "name": "map equal aspect",
+   "group": "spectroscopy",
+   "value": true,
+   "source": "la_maps.py"
+  },
+  {
+   "name": "map spectra check top share",
+   "group": "spectroscopy",
+   "value": 0.1,
+   "source": "la_maps.py"
+  },
+  {
+   "name": "map spectra check bottom share",
+   "group": "spectroscopy",
+   "value": 0.5,
+   "source": "la_maps.py"
+  },
+  {
+   "name": "map stats written threshold",
+   "group": "spectroscopy",
+   "value": 0.5,
+   "source": "la_maps.py write_stats (mean of LA/Si above half the maximum)"
+  },
+  {
+   "name": "map stats outside",
+   "group": "spectroscopy",
+   "value": "mean of the lower half of the LA/Si values",
+   "source": "la_maps.py write_stats"
+  },
+  {
+   "name": "advfit algorithm",
+   "group": "advanced fitting",
+   "value": "Levenberg-Marquardt with Marquardt diagonal scaling, ties and bounds by projection",
+   "source": "src/engine/fitting.rs"
+  },
+  {
+   "name": "advfit initial lambda",
+   "group": "advanced fitting",
+   "value": 0.001,
+   "source": "src/engine/fitting.rs"
+  },
+  {
+   "name": "advfit lambda up factor",
+   "group": "advanced fitting",
+   "value": 10.0,
+   "source": "src/engine/fitting.rs"
+  },
+  {
+   "name": "advfit lambda down factor",
+   "group": "advanced fitting",
+   "value": 0.1,
+   "source": "src/engine/fitting.rs"
+  },
+  {
+   "name": "advfit convergence relative chi2 change",
+   "group": "advanced fitting",
+   "value": 1e-10,
+   "source": "src/engine/fitting.rs"
+  },
+  {
+   "name": "advfit max iterations",
+   "group": "advanced fitting",
+   "value": 200,
+   "source": "src/engine/fitting.rs; estimated default",
+   "estimated": true
+  },
+  {
+   "name": "advfit jacobian step relative",
+   "group": "advanced fitting",
+   "value": 1e-07,
+   "source": "src/engine/fitting.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "advfit covariance scaled by reduced chi2",
+   "group": "advanced fitting",
+   "value": true,
+   "source": "common practice (lmfit scale_covar default)"
+  },
+  {
+   "name": "advfit confidence level default",
+   "group": "advanced fitting",
+   "value": 0.95,
+   "source": "src/engine/fitting.rs FitOptions default"
+  },
+  {
+   "name": "advfit CI",
+   "group": "advanced fitting",
+   "value": "Student t quantile with dof = N - k",
+   "source": "src/engine/stats.rs"
+  },
+  {
+   "name": "advfit bootstrap",
+   "group": "advanced fitting",
+   "value": "residual bootstrap, percentile CI, seeded",
+   "source": "src/engine/fitting.rs"
+  },
+  {
+   "name": "advfit default bootstrap seed",
+   "group": "advanced fitting",
+   "value": 1,
+   "source": "src/app/advfit_ui.rs"
+  },
+  {
+   "name": "advfit peak guess centre bound",
+   "group": "advanced fitting",
+   "value": "centre +- 1.5 FWHM",
+   "source": "src/engine/fitting.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "advfit peak guess FWHM bounds",
+   "group": "advanced fitting",
+   "value": "FWHM/10 to 5 FWHM",
+   "source": "src/engine/fitting.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "advfit ALS default lambda",
+   "group": "advanced fitting",
+   "value": 10000000.0,
+   "source": "src/app/advfit_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "advfit ALS default p",
+   "group": "advanced fitting",
+   "value": 0.01,
+   "source": "src/app/advfit_ui.rs; Eilers & Boelens 2005 suggest 0.001-0.1",
+   "estimated": true
+  },
+  {
+   "name": "advfit airPLS penalty order",
+   "group": "advanced fitting",
+   "value": 2,
+   "source": "pybaselines airpls (diff_order=2)"
+  },
+  {
+   "name": "advfit airPLS stop",
+   "group": "advanced fitting",
+   "value": 0.001,
+   "source": "Zhang et al., Analyst 135 (2010) 1138"
+  },
+  {
+   "name": "advfit spike default modified z",
+   "group": "advanced fitting",
+   "value": 6.0,
+   "source": "Whitaker & Hayes, Chemom. Intell. Lab. Syst. 179 (2018) 82: 3.5-6",
+   "estimated": true
+  },
+  {
+   "name": "advfit Savitzky-Golay default",
+   "group": "advanced fitting",
+   "value": "window 7, order 2",
+   "source": "src/app/advfit_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "advfit peak detect default max peaks",
+   "group": "advanced fitting",
+   "value": 4,
+   "source": "src/app/advfit_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "advfit peak detect default S/N",
+   "group": "advanced fitting",
+   "value": 5.0,
+   "source": "src/app/advfit_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "advfit gallery max spectra",
+   "group": "advanced fitting",
+   "value": 24,
+   "source": "src/app/advfit_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "mapfit default minimum R²",
+   "group": "spectral mapping",
+   "value": 0.9,
+   "source": "src/app/mapfit_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "mapfit default converged only",
+   "group": "spectral mapping",
+   "value": true,
+   "source": "src/app/mapfit_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "mapfit default maps",
+   "group": "spectral mapping",
+   "value": "centre, FWHM, area (height off)",
+   "source": "src/app/mapfit_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "mapfit histogram bin rule",
+   "group": "spectral mapping",
+   "value": "Freedman–Diaconis, width 2·IQR·n^(-1/3)",
+   "source": "src/engine/mapping.rs; Freedman & Diaconis 1981, Z. Wahrscheinlichkeitstheorie verw. Gebiete 57, 453"
+  },
+  {
+   "name": "mapfit histogram max bins",
+   "group": "spectral mapping",
+   "value": 200,
+   "source": "src/engine/mapping.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "Tougaard C",
+   "group": "xps",
+   "value": 1643.0,
+   "source": "src/engine/xps.rs; S. Tougaard, Surf. Sci. 216 (1989) 343 (universal cross section, eV²)"
+  },
+  {
+   "name": "doublet area ratio p",
+   "group": "xps",
+   "value": 0.5,
+   "source": "src/engine/xps.rs; degeneracy 2j+1 (p1/2 : p3/2 = 2 : 4)"
+  },
+  {
+   "name": "doublet area ratio d",
+   "group": "xps",
+   "value": 0.6667,
+   "source": "src/engine/xps.rs; degeneracy 2j+1 (d3/2 : d5/2 = 4 : 6)"
+  },
+  {
+   "name": "doublet area ratio f",
+   "group": "xps",
+   "value": 0.75,
+   "source": "src/engine/xps.rs; degeneracy 2j+1 (f5/2 : f7/2 = 6 : 8)"
+  },
+  {
+   "name": "Tougaard end-average points",
+   "group": "xps",
+   "value": 5,
+   "source": "src/engine/xps.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "XPS default baseline",
+   "group": "xps",
+   "value": "Shirley",
+   "source": "src/app/advfit_ui.rs open_xps; estimated",
+   "estimated": true
+  },
+  {
+   "name": "XPS default peak shape",
+   "group": "xps",
+   "value": "pseudo-Voigt",
+   "source": "src/app/advfit_ui.rs open_xps; estimated",
+   "estimated": true
+  },
+  {
+   "name": "built-in sensitivity factors",
+   "group": "xps",
+   "value": false,
+   "source": "specification: only user-supplied files"
+  },
+  {
+   "name": "minimum grain size (px)",
+   "group": "microscopy",
+   "value": 20,
+   "source": "src/app/image_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "edge gap between flake and substrate (px)",
+   "group": "microscopy",
+   "value": 3,
+   "source": "src/app/image_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "step-height trim fraction",
+   "group": "microscopy",
+   "value": 0.1,
+   "source": "src/app/image_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "profile points",
+   "group": "microscopy",
+   "value": 300,
+   "source": "src/app/image_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "3D mesh points per side",
+   "group": "microscopy",
+   "value": 96,
+   "source": "src/app/image_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "overlay opacity",
+   "group": "microscopy",
+   "value": 0.6,
+   "source": "src/app/image_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "default grain threshold",
+   "group": "microscopy",
+   "value": "Otsu",
+   "source": "src/app/image_ui.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "built-in layer thickness / contrast calibration",
+   "group": "microscopy",
+   "value": false,
+   "source": "specification: user-entered"
+  },
+  {
+   "name": "scan file lateral unit",
+   "group": "microscopy",
+   "value": "µm",
+   "source": "definition: SI prefix, src/engine/afm_files.rs"
+  },
+  {
+   "name": "scan file height unit",
+   "group": "microscopy",
+   "value": "nm",
+   "source": "definition: SI prefix, src/engine/afm_files.rs"
+  },
+  {
+   "name": "JPK scaling",
+   "group": "microscopy",
+   "value": "raw*Multiply+Offset (default slot)",
+   "source": "Gwyddion modules/file/jpkscan.c"
+  },
+  {
+   "name": "default scan channel",
+   "group": "microscopy",
+   "value": "first forward height/topography/Z",
+   "source": "src/engine/afm_files.rs; estimated",
+   "estimated": true
+  },
+  {
+   "name": "NanoScope scaling",
+   "group": "microscopy",
+   "value": "raw/256^bpp*Zscale*sensitivity",
+   "source": "Gwyddion modules/file/nanoscope.c"
+  },
+  {
+   "name": "NanoScope 32-bit from version",
+   "group": "microscopy",
+   "value": "0x09200000",
+   "source": "Gwyddion modules/file/nanoscope.c"
+  },
+  {
+   "name": "Igor wave header size (v5)",
+   "group": "microscopy",
+   "value": 384,
+   "source": "Gwyddion modules/file/igorfile.c"
+  },
+  {
+   "name": "Igor channel units",
+   "group": "microscopy",
+   "value": "note <name>Unit, else by name",
+   "source": "Gwyddion modules/file/igorfile.c"
+  },
+  {
+   "name": "Plain TIFF opened as AFM from bits per sample",
+   "group": "microscopy",
+   "value": 16,
+   "estimated": true
+  },
+  {
+   "name": "Lowest point = 0",
+   "group": "microscopy",
+   "value": "z - min(z)",
+   "source": "definition"
+  },
+  {
+   "name": "Substrate = 0",
+   "group": "microscopy",
+   "value": "z - median(substrate; outside grains or <= Otsu)",
+   "estimated": true
+  },
+  {
+   "name": "Trace lowest point = 0",
+   "group": "microscopy",
+   "value": "profile z - min(profile z)",
+   "source": "definition"
+  },
+  {
+   "name": "Undo steps kept",
+   "group": "editing",
+   "value": "50 steps, at most ~400 MB of saved-project size in total",
+   "estimated": true
+  },
+  {
+   "name": "Undo step recorded",
+   "group": "editing",
+   "value": "after a click, key, drop, scroll or finished fit, once no mouse button is held and no text field is being edited, if the project changed",
+   "estimated": true
+  },
+  {
+   "name": "Default keys (common desktop convention)",
+   "group": "editing",
+   "value": "Undo Ctrl+Z, Redo Ctrl+Shift+Z, Delete Del (project panel), New Workbook Ctrl+N, New Project Ctrl+Shift+N, Open Ctrl+O, Save Ctrl+S, Save As Ctrl+Shift+S, Close tab Ctrl+W, Next/Previous tab Ctrl+Tab / Ctrl+Shift+Tab, Full screen F11, Help F1",
+   "source": "common desktop application convention (⌘ instead of Ctrl on macOS)"
+  },
+  {
+   "name": "Default keys (plotting-program convention)",
+   "group": "editing",
+   "value": "Import Ctrl+3, Set Column Values Ctrl+Q (Control+Q on macOS), Nonlinear Fit Ctrl+Y",
+   "source": "common desktop convention"
+  },
+  {
+   "name": "Default keys (other)",
+   "group": "editing",
+   "value": "Rescale graph Ctrl+R, Export graph PNG Ctrl+E; light/dark, AFM open, graph axes, exit unbound",
+   "estimated": true
+  },
+  {
+   "name": "Custom keys file",
+   "group": "editing",
+   "value": "keys next to the theme file (~/.config/vantera/keys); only keys that differ from the defaults",
+   "source": "definition"
+  },
+  {
+   "name": "Graphene G unstrained",
+   "group": "strain",
+   "value": 1581.6,
+   "source": "Lee et al., Nat. Commun. 3, 1024 (2012)"
+  },
+  {
+   "name": "Graphene 2D unstrained",
+   "group": "strain",
+   "value": 2676.9,
+   "source": "Lee et al., Nat. Commun. 3, 1024 (2012)"
+  },
+  {
+   "name": "Graphene strain line slope",
+   "group": "strain",
+   "value": 2.2,
+   "source": "Lee et al., Nat. Commun. 3, 1024 (2012)"
+  },
+  {
+   "name": "Graphene hole-doping line slope",
+   "group": "strain",
+   "value": 0.7,
+   "source": "Lee et al., Nat. Commun. 3, 1024 (2012)"
+  },
+  {
+   "name": "Graphene G biaxial rate (cm-1/%)",
+   "group": "strain",
+   "value": -69.1,
+   "source": "Lee et al., Nat. Commun. 3, 1024 (2012) as commonly cited; to verify"
+  },
+  {
+   "name": "Graphene 2D uniaxial rate (cm-1/%)",
+   "group": "strain",
+   "value": -64.0,
+   "source": "Mohiuddin et al., Phys. Rev. B 79, 205433 (2009)"
+  },
+  {
+   "name": "Graphene G+ / G- uniaxial (cm-1/%)",
+   "group": "strain",
+   "value": "-10.8 / -31.7",
+   "source": "Mohiuddin et al., Phys. Rev. B 79, 205433 (2009)"
+  },
+  {
+   "name": "MoS2 E' uniaxial rate (cm-1/%)",
+   "group": "strain",
+   "value": -2.1,
+   "source": "Conley et al., Nano Lett. 13, 3626 (2013); to verify"
+  },
+  {
+   "name": "MoS2 PL A uniaxial rate (eV/%)",
+   "group": "strain",
+   "value": -0.045,
+   "source": "Conley et al., Nano Lett. 13, 3626 (2013)"
+  },
+  {
+   "name": "MoS2 PL A biaxial rate (eV/%)",
+   "group": "strain",
+   "value": -0.099,
+   "source": "Lloyd et al., Nano Lett. 16, 5836 (2016)"
+  },
+  {
+   "name": "Strain peak model",
+   "group": "strain",
+   "value": "Lorentzian + straight background per window",
+   "source": "definition"
+  },
+  {
+   "name": "Strain formula",
+   "group": "strain",
+   "value": "shift / rate",
+   "source": "definition"
+  },
+  {
+   "name": "Peak windows of all presets",
+   "group": "strain",
+   "value": "see MECHANICS.md",
+   "estimated": true
+  },
+  {
+   "name": "TMD unstrained positions (MoS2, WS2, MoSe2, WSe2)",
+   "group": "strain",
+   "value": "385/405, 356/418, 241/287, 250 cm-1; 1.88, 2.0, 1.57, 1.65 eV",
+   "estimated": true
+  },
+  {
+   "name": "WS2 1L PL A exciton biaxial rate (eV/% PP substrate strain)",
+   "group": "strain",
+   "value": -0.094,
+   "source": "Frisenda et al., npj 2D Mater. Appl. 1, 10 (2017), Table 2"
+  },
+  {
+   "name": "MoSe2 1L PL A exciton biaxial rate (eV/% PP substrate strain)",
+   "group": "strain",
+   "value": -0.033,
+   "source": "Frisenda et al., npj 2D Mater. Appl. 1, 10 (2017), Table 2"
+  },
+  {
+   "name": "WSe2 1L PL A exciton biaxial rate (eV/% PP substrate strain)",
+   "group": "strain",
+   "value": -0.063,
+   "source": "Frisenda et al., npj 2D Mater. Appl. 1, 10 (2017), Table 2"
+  },
+  {
+   "name": "WS2 1L Raman windows E′/2LA(M), A1′ (cm⁻¹)",
+   "group": "spectroscopy",
+   "value": "E′/2LA(M) 340–364 centre 354; A1′ 410–425 centre 418",
+   "estimated": true
+  },
+  {
+   "name": "MoSe2 1L Raman windows A1′, E′ (cm⁻¹)",
+   "group": "spectroscopy",
+   "value": "A1′ 235–247 centre 241; E′ 280–293 centre 287",
+   "estimated": true
+  },
+  {
+   "name": "WSe2 1L Raman windows E′/A1′, 2LA(M) (cm⁻¹)",
+   "group": "spectroscopy",
+   "value": "E′/A1′ 244–254 centre 250; 2LA(M) 255–266 centre 260",
+   "estimated": true
+  },
+  {
+   "name": "WS2 1L PL trion, A centres (eV); fit range",
+   "group": "spectroscopy",
+   "value": "trion 1.98, A 2.01; fit 1.80–2.20",
+   "estimated": true
+  },
+  {
+   "name": "MoSe2 1L PL trion, A, B centres (eV); fit range",
+   "group": "spectroscopy",
+   "value": "trion 1.54, A 1.57, B 1.78; fit 1.45–1.90",
+   "estimated": true
+  },
+  {
+   "name": "WSe2 1L PL trion, A centres (eV); fit range",
+   "group": "spectroscopy",
+   "value": "trion 1.62, A 1.65; fit 1.50–1.80",
+   "estimated": true
+  },
+  {
+   "name": "Non-MoS2 PL trion seed amplitude (fraction of A)",
+   "group": "spectroscopy",
+   "value": 0.5,
+   "estimated": true
+  }
+ ]
+}
