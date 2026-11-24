@@ -301,8 +301,11 @@ fn rekey<T>(m: &mut HashMap<usize, T>, g: usize) {
 }
 
 /// Where the light/dark choice is remembered between runs: ~/Library/Application Support/Vantera
-/// on macOS, $XDG_CONFIG_HOME/vantera (or ~/.config/vantera) elsewhere.
+/// on macOS, %APPDATA%\Vantera on Windows, $XDG_CONFIG_HOME/vantera (or ~/.config/vantera) elsewhere.
 fn theme_file() -> Option<PathBuf> {
+    if cfg!(windows) {
+        return Some(PathBuf::from(std::env::var_os("APPDATA")?).join("Vantera").join("theme"));
+    }
     let home = std::env::var_os("HOME").map(PathBuf::from);
     if cfg!(target_os = "macos") {
         return Some(home?.join("Library").join("Application Support").join("Vantera").join("theme"));
