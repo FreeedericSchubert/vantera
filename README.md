@@ -38,6 +38,13 @@ cd vantera-<version>-linux-x86_64
 ```
 `./install.sh` installs for your user only and needs no password; `./uninstall.sh` removes it.
 
+**Windows:** download `vantera-<version>-windows-x86_64.zip`, unzip it and run `vantera.exe`.
+The program is not code-signed, so SmartScreen may ask once (More info ▸ Run anyway).
+
+**macOS (Apple silicon and Intel, macOS 11 or newer):** open `vantera-<version>-macos-universal.dmg`
+and drag Vantera to Applications. The app is not notarized: open it the first time with
+right-click ▸ Open (or Open Anyway in System Settings ▸ Privacy & Security).
+
 **From source:** needs Rust 1.95 or newer.
 ```bash
 git clone https://github.com/OWNER/vantera
@@ -45,8 +52,8 @@ cd vantera
 cargo build --release
 ./target/release/vantera
 ```
-Linux packages are built with `packaging/linux/build.sh`; a macOS build script is in
-`packaging/macos/` (untested, unsigned). See [docs/PACKAGING.md](docs/PACKAGING.md).
+Linux packages are built with `packaging/linux/build.sh`, the macOS app with
+`packaging/macos/build.sh` (on a Mac). See [docs/PACKAGING.md](docs/PACKAGING.md).
 
 ## Development
 ```bash
@@ -54,7 +61,8 @@ cargo test --release
 cargo clippy --release
 ```
 The GitHub Actions workflows run the tests, clippy and `cargo audit` on every push
-(`.github/workflows/ci.yml`), build the release files when a `v*` tag is pushed (`release.yml`)
+(`.github/workflows/ci.yml`), build the Windows and macOS packages (`windows.yml`, `macos.yml`, also
+runnable by hand), build all release files when a `v*` tag is pushed (`release.yml`)
 and publish the website, a [marimo](https://marimo.io) notebook in `site/notebook.py`, to GitHub
 Pages (`pages.yml`).
 

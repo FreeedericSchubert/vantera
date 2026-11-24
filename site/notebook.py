@@ -40,7 +40,7 @@ figures ready for a paper.
 
 [Download for Linux](https://github.com/{REPO}/releases/latest) ·
 [Source code](https://github.com/{REPO})
-· Version {VERSION} · Linux (x86_64) · macOS build script included
+· Version {VERSION} · Linux, Windows and macOS
 
 This page is a [marimo](https://marimo.io) notebook running in your browser: the two
 calculators further down are live.
@@ -292,7 +292,11 @@ cd vantera-{VERSION}-linux-x86_64
 ./install.sh
 ```
 
-**From source**: needs Rust 1.95 or newer. Also the way to build for macOS (`packaging/macos/build.sh`).
+**Windows**: archive `vantera-{VERSION}-windows-x86_64.zip`. Unzip it and run `vantera.exe`; SmartScreen may ask once (More info ▸ Run anyway).
+
+**macOS** (Apple silicon and Intel, macOS 11+): disk image `vantera-{VERSION}-macos-universal.dmg`. Drag Vantera to Applications and open it the first time with right-click ▸ Open.
+
+**From source**: needs Rust 1.95 or newer.
 ```bash
 git clone https://github.com/{REPO}
 cd vantera
