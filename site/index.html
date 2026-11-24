@@ -7,64 +7,73 @@
 <meta name="description" content="Vantera: a desktop app for Raman, PL, XPS and AFM analysis of 2D materials. Fits, maps, height images and publication graphs in one window.">
 <link rel="icon" href="public/icon.png">
 <style>
+/* Colours, type and radii from the Vantera design system (the app's c_*() colours in src/app.rs).
+   Page ground is the app's `sidebar` tone and cards are `surface`, so `muted` text stays above 4.5:1. */
+@font-face { font-family: "Ubuntu"; src: url("public/fonts/Ubuntu-Light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Hack"; src: url("public/fonts/Hack-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 :root {
-  --bg: #f7f8fa; --panel: #ffffff; --text: #16191f; --muted: #5b6372; --line: #e3e6eb;
-  --accent: #2f6fdf; --accent-soft: #e8effc; --code: #eef0f4;
+  --bg: #fbfbfd; --panel: #ffffff; --text: #1f232b; --muted: #6b7280; --line: #e3e5eb;
+  --accent: #3b6ef5; --on-accent: #ffffff; --accent-soft: #e8effe; --code: #f0f2f6;
+  --font-sans: Ubuntu, system-ui, sans-serif; --font-mono: Hack, ui-monospace, Menlo, Consolas, monospace;
+  --radius-control: 8px; --radius-menu: 10px; --radius-window: 12px;
   --max: 1120px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #12151b; --panel: #1a1e26; --text: #e7e9ee; --muted: #9aa3b2; --line: #2a303b;
-    --accent: #6f9cf0; --accent-soft: #1f2a3f; --code: #232833;
+    --bg: #1b1e24; --panel: #20232a; --text: #e4e7ec; --muted: #9aa1ad; --line: #343842;
+    /* white on the dark accent is only 2.9:1, so primary labels use the app's dark ground */
+    --accent: #6b93ff; --on-accent: #16181d; --accent-soft: #263352; --code: #2a2e37;
   }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text);
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  font: 300 16px/1.6 var(--font-sans); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
 header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 header.top .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
-.brand { font-weight: 650; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.brand { font-weight: 300; font-size: 20px; color: var(--text); display: flex; align-items: center; gap: 8px; }
 .brand::before { content: "◆"; color: var(--accent); }
 nav { display: flex; gap: 18px; margin-left: auto; font-size: 15px; }
 nav a { color: var(--muted); }
 .hero { padding-top: 64px; padding-bottom: 32px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; }
-.hero h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
+.hero h1 { font-size: clamp(32px, 4.6vw, 48px); font-weight: 300; line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.01em; }
 .hero p.lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
-.hero img { width: 100%; height: auto; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.hero img { width: 100%; height: auto; border-radius: var(--radius-window); background: #fff; border: 1px solid var(--line); }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+.btn { display: inline-block; padding: 11px 18px; border-radius: var(--radius-control); font-weight: 300; font-size: 15px;
   border: 1px solid var(--line); color: var(--text); background: var(--panel); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn:hover { text-decoration: none; filter: brightness(1.05); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:hover { text-decoration: none; background: var(--accent-soft); border-color: var(--accent); }
+.btn.primary:hover { background: var(--accent); }
+.btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .small { font-size: 14px; color: var(--muted); }
 section { padding: 56px 0; border-top: 1px solid var(--line); }
-section h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+section h2 { font-size: 28px; font-weight: 300; margin: 0 0 8px; }
 section > .wrap > p.sub { color: var(--muted); margin: 0 0 32px; max-width: 46em; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
-.card h3 { margin: 0 0 8px; font-size: 17px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-menu); padding: 20px; }
+.card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 300; }
 .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
 .card li { margin: 3px 0; }
 .shot { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin: 0 0 48px; }
 .shot:last-child { margin-bottom: 0; }
 .shot.flip > figure { order: 2; }
 .shot figure { margin: 0; }
-.shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.shot img { width: 100%; height: auto; border-radius: var(--radius-menu); border: 1px solid var(--line); display: block; }
 .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
-.shot h3 { font-size: 21px; margin: 0 0 10px; }
+.shot h3 { font-size: 21px; font-weight: 300; margin: 0 0 10px; }
 .shot p { color: var(--muted); margin: 0 0 10px; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-menu); overflow: hidden; }
 th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-weight: 600; background: var(--accent-soft); }
+th { font-weight: 300; background: var(--accent-soft); }
 tr:last-child td { border-bottom: 0; }
-code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+code, pre { font-family: var(--font-mono); font-size: 14px; }
 code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
-pre { background: var(--code); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 8px 0 16px; }
+pre { background: var(--code); padding: 14px 16px; border-radius: var(--radius-control); overflow-x: auto; margin: 8px 0 16px; }
 pre code { background: none; padding: 0; }
 .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
@@ -102,7 +111,7 @@ footer p { margin: 4px 0; }
         <a class="btn primary" href="#download">Download for Linux</a>
         <a class="btn" data-repo href="https://github.com/OWNER/vantera">Source code</a>
       </div>
-      <p class="small" style="margin-top:14px">Version 0.2.1 · Linux (x86_64) · macOS build script included</p>
+      <p class="small" style="margin-top:14px">Version 0.2.1 · Linux, Windows and macOS</p>
     </div>
     <img src="public/hero3d.png" width="1500" height="1000" alt="3D view of an AFM height map of hBN flakes, rendered by Vantera">
   </div>
