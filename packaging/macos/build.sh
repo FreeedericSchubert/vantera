@@ -48,6 +48,7 @@ chmod 755 "$app/Contents/MacOS/vantera"
 sed -e "s/@VERSION@/$version/g" -e "s/@MINOS@/$MACOSX_DEPLOYMENT_TARGET/g" \
     "$here/Info.plist" > "$app/Contents/Info.plist"
 printf 'APPL????' > "$app/Contents/PkgInfo"
+cp "$root/LICENSE" "$app/Contents/Resources/LICENSE"
 
 # icon: the program draws it; iconutil turns the sizes into an .icns
 iconset="$(mktemp -d)/Vantera.iconset"
@@ -72,6 +73,7 @@ dmg="$dist/Vantera-$version.dmg"
 src="$(mktemp -d)"
 cp -R "$app" "$src/"
 ln -s /Applications "$src/Applications"
+cp "$root/LICENSE" "$src/LICENSE.txt"
 rm -f "$dmg"
 hdiutil create -quiet -volname "Vantera $version" -srcfolder "$src" -fs HFS+ -format UDZO "$dmg"
 rm -rf "$src"

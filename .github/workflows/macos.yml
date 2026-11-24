@@ -1,0 +1,86 @@
+# Build Vantera.app (universal: Apple silicon + Intel) and Vantera-<version>.dmg on macOS.
+# Run it by hand (Actions > macOS > Run workflow); the release workflow also calls it.
+#
+# Without secrets the app is signed ad hoc: on other Macs it opens with right-click > Open
+# (or Open Anyway in System Settings > Privacy & Security). With an Apple Developer ID, add these
+# repository secrets and the .dmg is signed and notarized, so it opens without a warning:
+#   MACOS_CERT_P12        base64 of the "Developer ID Application" certificate exported as .p12
+#   MACOS_CERT_PASSWORD   password of that .p12
+#   MACOS_SIGN_ID         e.g. "Developer ID Application: Name (TEAMID)"
+#   APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD   (app-specific password) for notarization
+name: macOS
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      MACOS_CERT_P12:
+        required: false
+      MACOS_CERT_PASSWORD:
+        required: false
+      MACOS_SIGN_ID:
+        required: false
+      APPLE_ID:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+      APPLE_APP_PASSWORD:
+        required: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    env:
+      HAS_CERT: ${{ secrets.MACOS_CERT_P12 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --release --locked
+      - name: Import the signing certificate
+        if: env.HAS_CERT == 'true'
+        env:
+          P12: ${{ secrets.MACOS_CERT_P12 }}
+          P12_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+        run: |
+          kc="$RUNNER_TEMP/sign.keychain-db"; pw="$(uuidgen)"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$pw" "$kc"
+          security set-keychain-settings -lut 21600 "$kc"
+          security unlock-keychain -p "$pw" "$kc"
+          security import "$RUNNER_TEMP/cert.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$kc"
+          security set-key-partition-list -S apple-tool:,apple: -k "$pw" "$kc" >/dev/null
+          security list-keychains -d user -s "$kc" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+      - name: Build Vantera.app and the .dmg
+        env:
+          SIGN_ID: ${{ secrets.MACOS_SIGN_ID }}
+        run: packaging/macos/build.sh
+      - name: Check the app
+        run: |
+          lipo -archs dist/Vantera.app/Contents/MacOS/vantera
+          codesign --verify --deep --strict --verbose=2 dist/Vantera.app
+          dist/Vantera.app/Contents/MacOS/vantera --write-icon "$RUNNER_TEMP/smoke.png" 64
+          test -s "$RUNNER_TEMP/smoke.png"
+      - name: Notarize
+        if: env.HAS_CERT == 'true'
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          dmg=$(ls dist/Vantera-*.dmg)
+          codesign --force --timestamp --sign "${{ secrets.MACOS_SIGN_ID }}" "$dmg"
+          xcrun notarytool submit "$dmg" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
+          xcrun stapler staple "$dmg"
+      - name: Name the .dmg by platform
+        run: |
+          v="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
+          mv "dist/Vantera-$v.dmg" "dist/vantera-$v-macos-universal.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: dist/*.dmg
+          retention-days: 30

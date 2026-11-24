@@ -1,4 +1,4 @@
-# Push a tag such as v0.3.0 to build the Linux packages and the Windows .zip and publish them as a GitHub release.
+# Push a tag such as v0.3.0 to build the Linux packages, the Windows .zip and the macOS .dmg and publish them as a GitHub release.
 # The tag must match the version in Cargo.toml.
 name: Release
 on:
@@ -9,8 +9,11 @@ permissions:
 jobs:
   windows:
     uses: ./.github/workflows/windows.yml
+  macos:
+    uses: ./.github/workflows/macos.yml
+    secrets: inherit
   linux:
-    needs: windows
+    needs: [windows, macos]
     runs-on: ubuntu-22.04   # older glibc, so the binary runs on more distributions
     steps:
       - uses: actions/checkout@v4
@@ -25,8 +28,12 @@ jobs:
         with:
           name: windows
           path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos
+          path: dist
       - name: Checksums
-        run: cd dist && sha256sum *.tar.gz *.deb *.zip > SHA256SUMS
+        run: cd dist && sha256sum *.tar.gz *.deb *.zip *.dmg > SHA256SUMS
       - name: Release notes from CHANGELOG.md
         run: |
           v="${GITHUB_REF_NAME#v}"
@@ -35,4 +42,4 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.deb dist/*.zip dist/SHA256SUMS --title "Vantera ${GITHUB_REF_NAME#v}" --notes-file notes.md
+        run: gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.deb dist/*.zip dist/*.dmg dist/SHA256SUMS --title "Vantera ${GITHUB_REF_NAME#v}" --notes-file notes.md
