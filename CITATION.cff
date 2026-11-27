@@ -3,13 +3,13 @@ message: "If you use Vantera in published work, please cite it as below."
 title: "Vantera: analysis software for 2D materials"
 type: software
 authors:
-  - family-names: "AUTHOR_FAMILY_NAME"
-    given-names: "AUTHOR_GIVEN_NAMES"
+  - family-names: "Schubert"
+    given-names: "Frederic"
     affiliation: "AFFILIATION_PLACEHOLDER"
 version: "0.2.1"
 date-released: "2026-11-24"
-repository-code: "https://github.com/OWNER/vantera"
-url: "https://OWNER.github.io/vantera"
+repository-code: "https://github.com/FreeedericSchubert/vantera"
+url: "https://FreeedericSchubert.github.io/vantera"
 license: "MIT"
 keywords:
   - Raman spectroscopy
