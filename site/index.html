@@ -6,6 +6,11 @@
 <title>Vantera</title>
 <meta name="description" content="Vantera: a desktop app for Raman, PL, XPS and AFM analysis of 2D materials. Fits, maps, height images and publication graphs in one window.">
 <link rel="icon" href="public/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vantera: analysis software for 2D materials">
+<meta property="og:description" content="Raman, PL, XPS and AFM analysis of 2D materials in one desktop app for Linux, Windows and macOS. Open source, MIT license.">
+<meta property="og:image" content="https://freeedericschubert.github.io/vantera/public/hero3d.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* Colours, type and radii from the Vantera design system (the app's c_*() colours in src/app.rs).
    Page ground is the app's `sidebar` tone and cards are `surface`, so `muted` text stays above 4.5:1. */
@@ -76,12 +81,19 @@ code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
 pre { background: var(--code); padding: 14px 16px; border-radius: var(--radius-control); overflow-x: auto; margin: 8px 0 16px; }
 pre code { background: none; padding: 0; }
 .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0 0 32px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-menu); padding: 16px 20px; }
+.stat b { display: block; font-weight: 300; font-size: 28px; color: var(--accent); line-height: 1.2; }
+.stat span { font-size: 14px; color: var(--muted); }
+td.num { font-family: var(--font-mono); font-size: 14px; white-space: nowrap; }
 footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
 footer p { margin: 4px 0; }
 @media (max-width: 860px) {
   .hero, .shot { grid-template-columns: 1fr; }
   .shot.flip > figure { order: 0; }
   .grid, .dl { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  td.num { white-space: normal; }
   nav { display: none; }
   .hero { padding-top: 36px; }
   table { display: block; overflow-x: auto; }
@@ -95,8 +107,10 @@ footer p { margin: 4px 0; }
     <nav>
       <a href="#features">Features</a>
       <a href="#tour">Tour</a>
-      <a href="#formats">File formats</a>
+      <a href="#validation">Validation</a>
+      <a href="#build">How it's built</a>
       <a href="#download">Download</a>
+      <a href="notebook/">Interactive notebook</a>
     </nav>
   </div>
 </header>
@@ -108,10 +122,10 @@ footer p { margin: 4px 0; }
       <p class="lead">Vantera brings Raman, photoluminescence, XPS and AFM analysis into one desktop app.
         Open a folder of spectra or a height image, run the analysis, and get the fits, tables and figures ready for a paper.</p>
       <div class="btns">
-        <a class="btn primary" href="#download">Download for Linux</a>
-        <a class="btn" data-repo href="https://github.com/OWNER/vantera">Source code</a>
+        <a class="btn primary" href="#download">Download</a>
+        <a class="btn" data-repo href="https://github.com/FreeedericSchubert/vantera">Source code on GitHub</a>
       </div>
-      <p class="small" style="margin-top:14px">Version 0.2.1 · Linux, Windows and macOS</p>
+      <p class="small" style="margin-top:14px">Version 0.2.1 · Linux, Windows and macOS · open source (MIT)</p>
     </div>
     <img src="public/hero3d.png" width="1500" height="1000" alt="3D view of an AFM height map of hBN flakes, rendered by Vantera">
   </div>
@@ -125,19 +139,21 @@ footer p { margin: 4px 0; }
           <li>Two-mode Voigt fits (E2g/A1g, E′/A1′, G/2D) with presets for MoS₂, WS₂, MoSe₂, WSe₂, graphene and hBN</li>
           <li>Galleries, overlays and stacked plots against a reference</li>
           <li>Strain and doping from peak shifts</li>
-          <li>Raman maps with ratio and position images</li></ul></div>
+          <li>Raman maps with ratio and position images</li>
+          <li>Opens Renishaw WiRE, GRAMS SPC, JCAMP-DX and Princeton SPE files</li></ul></div>
         <div class="card"><h3>Photoluminescence</h3><ul>
           <li>Trion / A / B exciton deconvolution with Lorentzians</li>
           <li>Wavelength files converted to energy with the λ²/hc Jacobian</li>
           <li>Trion/A ratios and bound checks on every parameter</li>
-          <li>X axis in eV, nm, cm⁻¹ or meV</li></ul></div>
+          <li>X axis in eV, nm, cm⁻¹ or meV</li>
+          <li>Reads PL spectra from the same instrument files as Raman</li></ul></div>
         <div class="card"><h3>Advanced fitting</h3><ul>
           <li>Gaussian, Lorentzian, Voigt, pseudo-Voigt, Fano and asymmetric shapes</li>
           <li>Polynomial, ALS, airPLS, spline and Shirley baselines</li>
           <li>Shared, fixed and linked parameters, global fits</li>
           <li>Standard errors, confidence intervals, AIC/BIC and bootstrap</li></ul></div>
         <div class="card"><h3>XPS</h3><ul>
-          <li>Reads VAMAS (.vms) files block by block</li>
+          <li>Reads VAMAS, PHI MultiPak (.spe), SPECS Prodigy (.xy) and Scienta SES (.txt)</li>
           <li>Shirley background and doublet fits</li>
           <li>Atomic % from your own sensitivity-factor table</li>
           <li>Charge correction to a reference line</li></ul></div>
@@ -149,7 +165,8 @@ footer p { margin: 4px 0; }
         <div class="card"><h3>Graphs and data</h3><ul>
           <li>Workbooks with formulas, statistics and linear fits</li>
           <li>Line, scatter, column, contour and map plots</li>
-          <li>Export as PNG or SVG at any size</li>
+          <li>Figure mode with presets for Nature, Science, ACS, RSC, Elsevier, Wiley, APS, AIP and IOP</li>
+          <li>Vector PDF and SVG, or TIFF and PNG at 300–1200 dpi</li>
           <li>Projects keep data, graphs and reports together</li></ul></div>
       </div>
     </div>
@@ -188,6 +205,59 @@ footer p { margin: 4px 0; }
         <div><h3>3D views for figures</h3>
           <p>Drag the surface to the angle you want and export it at up to 12000 px. You can choose a smooth surface, interpolated between the measured points, or the raw triangle mesh.</p></div>
       </div>
+
+      <div class="shot">
+        <figure><img src="public/figure.png" width="1200" height="750" loading="lazy" alt="Figure for Publication dialog with the Nature single-column preset and a scaled preview of a Raman plot">
+          <figcaption>Nature single column: 89 mm wide, 7 pt text, preview at print proportions.</figcaption></figure>
+        <div><h3>Figures for publication</h3>
+          <p>Pick a journal and a column width. Vantera sets the page size in mm, the text and line widths in pt and the panel letter, and warns when the text drops below the journal's minimum.</p>
+          <p>Export as vector PDF or SVG with Helvetica-metric text, or as TIFF or PNG at 300, 600 or 1200 dpi.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="validation">
+    <div class="wrap">
+      <h2>Checked against published data</h2>
+      <p class="sub">Each analysis was run on public datasets and compared with the authors' own processed values, where the dataset includes them. All data are CC&nbsp;BY&nbsp;4.0 (sources below).</p>
+      <table>
+        <tr><th>Test</th><th>Vantera</th><th>Reference</th></tr>
+        <tr><td>MoS₂ monolayer, Raman E2g / A1g</td><td class="num">382.8 / 403.3 cm⁻¹, Δ = 20.5</td><td>Δ ≈ 20 cm⁻¹ expected for one layer; the bulk-like pyramid gives 25.0</td></tr>
+        <tr><td>WSe₂ (MOCVD), Raman E′/A1′, 11 spectra</td><td class="num">within 0.0–0.5 cm⁻¹</td><td>peak positions in the dataset's own analysis sheets</td></tr>
+        <tr><td>hBN, Raman E2g</td><td class="num">1370.5 / 1369.5 cm⁻¹</td><td>authors' Raman maps: 1369.8 ± 0.6 / 1369.3 ± 0.4 cm⁻¹</td></tr>
+        <tr><td>WS₂, PL exciton and trion</td><td class="num">within 1–3 meV</td><td>authors' double-Lorentzian fits</td></tr>
+        <tr><td>Li-intercalated MoS₂, XPS</td><td class="num">161 of 161 blocks read</td><td>Mo 3d5/2 at 229.0–229.1 eV and S 2p3/2 at 161.9–162.0 eV, as expected for MoS₂</td></tr>
+        <tr><td>WSe₂ film, AFM roughness Rq</td><td class="num">0.358 / 0.507 nm</td><td>authors' Gwyddion files: 0.325 / 0.487 nm</td></tr>
+      </table>
+      <p class="small" style="margin-top:12px">The checks also turned up cases that Vantera now handles: nm-axis PL files, VAMAS files that end early, and AFM maps stitched from tiles.</p>
+      <p class="small">The instrument-file readers were also run on the public test files of open-source projects (rosettasciio, spc, jcamp, pynxtools-xps). The Renishaw WDF values match rosettasciio's reference values exactly.</p>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <h2>How it's built</h2>
+      <p class="sub">Vantera is written in Rust as one native program. It needs no Python, no runtime and no licence server.</p>
+      <div class="stats">
+        <div class="stat"><b>24k</b><span>lines of Rust</span></div>
+        <div class="stat"><b>118</b><span>unit tests</span></div>
+        <div class="stat"><b>3</b><span>platforms from one code base</span></div>
+        <div class="stat"><b>MIT</b><span>open-source licence</span></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Engine</h3><ul>
+          <li>Levenberg–Marquardt fitter with standard errors scaled by reduced χ²</li>
+          <li>Own readers for Renishaw, GRAMS, JCAMP-DX, Princeton, VAMAS, PHI, SPECS, Scienta, Gwyddion, Asylum, Bruker, JPK and Nanonis files</li>
+          <li>Physics in the analysis: λ²/hc Jacobian, Shirley background, spin–orbit doublets</li></ul></div>
+        <div class="card"><h3>Interface</h3><ul>
+          <li>Immediate-mode GUI (egui/eframe) with GPU rendering</li>
+          <li>Colour-blind-safe defaults: Okabe–Ito lines, Cividis maps</li>
+          <li>Light and dark themes, keyboard shortcuts, drag and drop</li></ul></div>
+        <div class="card"><h3>Engineering</h3><ul>
+          <li>GitHub Actions: tests, Clippy, minimum Rust version and a dependency security audit</li>
+          <li>Automatic Windows (.exe), macOS (universal .dmg) and Linux (.deb, .tar.gz) builds</li>
+          <li>Tagged releases with checksums and a changelog</li></ul></div>
+      </div>
     </div>
   </section>
 
@@ -198,10 +268,11 @@ footer p { margin: 4px 0; }
       <table>
         <tr><th>Data</th><th>Formats</th></tr>
         <tr><td>Spectra and tables</td><td><code>.txt</code> <code>.csv</code> <code>.tsv</code> <code>.dat</code> <code>.asc</code> <code>.prn</code> <code>.xyz</code>, two-column and multi-column, with or without headers</td></tr>
-        <tr><td>XPS</td><td>VAMAS <code>.vms</code></td></tr>
+        <tr><td>Raman / PL</td><td>Renishaw WiRE <code>.wdf</code> (spectra, maps, series), GRAMS <code>.spc</code>, JCAMP-DX <code>.jdx</code> <code>.dx</code>, Princeton <code>.spe</code>, LabSpec text exports</td></tr>
+        <tr><td>XPS</td><td>VAMAS <code>.vms</code>, PHI MultiPak <code>.spe</code>, SPECS Prodigy <code>.xy</code>, Scienta SES <code>.txt</code></td></tr>
         <tr><td>AFM / SPM</td><td>Gwyddion <code>.gwy</code> <code>.gsf</code>, Asylum <code>.ibw</code> <code>.h5</code>, Bruker <code>.spm</code> <code>.001</code>…, JPK <code>.jpk</code>, Nanonis <code>.sxm</code></td></tr>
         <tr><td>Images</td><td><code>.tif</code> <code>.png</code> <code>.jpg</code> <code>.bmp</code></td></tr>
-        <tr><td>Export</td><td>PNG and SVG figures, CSV tables, Vantera projects</td></tr>
+        <tr><td>Export</td><td>PDF, SVG, TIFF and PNG figures at journal sizes, CSV tables, Vantera projects</td></tr>
       </table>
     </div>
   </section>
@@ -209,8 +280,12 @@ footer p { margin: 4px 0; }
   <section id="download">
     <div class="wrap">
       <h2>Download</h2>
-      <p class="sub">Vantera is a single program that needs no other installation. All files are on the <a data-repo-releases href="https://github.com/OWNER/vantera/releases/latest">releases page</a>.</p>
+      <p class="sub">Vantera is a single program that needs no other installation. All files are on the <a data-repo-releases href="https://github.com/FreeedericSchubert/vantera/releases/latest">releases page</a>.</p>
       <div class="dl">
+        <div class="card"><h3>Windows 10 / 11</h3>
+          <p class="small">Archive <code>vantera-0.2.1-windows-x86_64.zip</code>. Unzip it and run <code>vantera.exe</code>. SmartScreen may ask once: More info ▸ Run anyway.</p></div>
+        <div class="card"><h3>macOS 11+</h3>
+          <p class="small">Disk image <code>vantera-0.2.1-macos-universal.dmg</code> for Apple silicon and Intel. Drag Vantera to Applications; open it the first time with right-click ▸ Open.</p></div>
         <div class="card"><h3>Debian / Ubuntu</h3>
           <p class="small">Package <code>vantera_0.2.1_amd64.deb</code></p>
           <pre><code>sudo apt install ./vantera_0.2.1_amd64.deb</code></pre></div>
@@ -220,8 +295,8 @@ footer p { margin: 4px 0; }
 cd vantera-0.2.1-linux-x86_64
 ./install.sh</code></pre></div>
         <div class="card"><h3>From source</h3>
-          <p class="small">Needs Rust 1.95 or newer. Also the way to build for macOS (<code>packaging/macos/build.sh</code>).</p>
-          <pre><code>git clone https://github.com/OWNER/vantera
+          <p class="small">Needs Rust 1.95 or newer.</p>
+          <pre><code>git clone https://github.com/FreeedericSchubert/vantera
 cd vantera
 cargo build --release</code></pre></div>
       </div>
@@ -231,14 +306,20 @@ cargo build --release</code></pre></div>
 
 <footer>
   <div class="wrap">
-    <p>Screenshot data: Zenodo records 10.5281/zenodo.5866629 (MoS₂ Raman) and 10.5281/zenodo.1312844 (hBN AFM), both CC BY 4.0.</p>
+    <p>Screenshot and validation data, all CC BY 4.0: Zenodo
+      <a href="https://doi.org/10.5281/zenodo.5866629">5866629</a> (MoS₂ Raman, PL),
+      <a href="https://doi.org/10.5281/zenodo.1312844">1312844</a> (hBN AFM, Raman),
+      <a href="https://doi.org/10.5281/zenodo.3932797">3932797</a> (WS₂ PL),
+      <a href="https://doi.org/10.5281/zenodo.10389596">10389596</a> and
+      <a href="https://doi.org/10.5281/zenodo.7709466">7709466</a> (XPS), and the 2D Crystal Consortium dataset
+      <a href="https://doi.org/10.26207/nq7e-2929">10.26207/nq7e-2929</a> (WSe₂ Raman, AFM).</p>
     <p>Vantera is research software. Check fitted values against your own judgement before you publish them.</p>
-    <p>License: <a href="https://github.com/OWNER/vantera/blob/main/LICENSE" data-repo-path="blob/main/LICENSE">MIT</a></p>
+    <p>License: <a href="https://github.com/FreeedericSchubert/vantera/blob/main/LICENSE" data-repo-path="blob/main/LICENSE">MIT</a></p>
   </div>
 </footer>
 <script>
   // one place to set the GitHub repository
-  const REPO = "OWNER/vantera";
+  const REPO = "FreeedericSchubert/vantera";
   document.querySelectorAll("[data-repo]").forEach(a => a.href = "https://github.com/" + REPO);
   document.querySelectorAll("[data-repo-releases]").forEach(a => a.href = "https://github.com/" + REPO + "/releases/latest");
   document.querySelectorAll("[data-repo-path]").forEach(a => a.href = "https://github.com/" + REPO + "/" + a.dataset.repoPath);
