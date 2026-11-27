@@ -206,6 +206,9 @@ pub struct Graph {
     /// Display unit of a spectral X axis (Raman shift, eV, nm); the data stay in the native unit.
     #[serde(default)]
     pub x_conv: Option<crate::xunit::XConv>,
+    /// Publication figure: page size in mm, type and lines in pt (figure.rs).
+    #[serde(default)]
+    pub fig: crate::figure::FigStyle,
 }
 
 impl Graph {
@@ -236,6 +239,7 @@ impl Graph {
             map_lines: false,
             palette_reverse: false,
             x_conv: None,
+            fig: Default::default(),
         }
     }
 }
@@ -300,6 +304,8 @@ pub enum Prim {
     /// Filled band between `top` and `bottom` (same length, same x) — one shape per peak component.
     Area { top: Vec<Pos2>, bottom: Vec<Pos2>, fill: Color32 },
     Text { pos: Pos2, text: String, size: f32, color: Color32, align: (f32, f32), vertical: bool },
+    /// Bold text anchored at its top left (panel letters of figures).
+    Label { pos: Pos2, text: String, size: f32, color: Color32 },
 }
 
 pub struct Layout {
@@ -422,8 +428,23 @@ pub fn shown(g: &Graph, books: &[Workbook]) -> (Option<Graph>, Vec<Series>) {
 }
 
 pub fn render(g: &Graph, series: &[Series], page: Rect) -> (Vec<Prim>, Layout) {
+    // figure mode: screen pixels (or export units) per point
+    let k = g.fig.on.then(|| page.width() / g.fig.width_pt());
+    let (mut out, lay) = render_panels(g, series, page, k);
+    if let (Some(k), false) = (k, g.fig.panel.trim().is_empty()) {
+        out.push(Prim::Label {
+            pos: page.min + vec2(1.0 * k, 1.0 * k),
+            text: g.fig.panel.trim().into(),
+            size: (g.fig.font_pt + 1.0) * k,
+            color: Color32::BLACK,
+        });
+    }
+    (out, lay)
+}
+
+fn render_panels(g: &Graph, series: &[Series], page: Rect, k: Option<f32>) -> (Vec<Prim>, Layout) {
     if g.gallery_cols == 0 {
-        return render_one(g, series, page, Titles::Both, 1.0);
+        return render_one(g, series, page, Titles::Both, 1.0, k);
     }
     // gallery: one small graph per panel number, `gallery_cols` per row
     let mut panels: Vec<usize> = series.iter().map(|s| s.panel).chain(g.fits.iter().map(|f| f.panel)).collect();
@@ -464,7 +485,7 @@ pub fn render(g: &Graph, series: &[Series], page: Rect) -> (Vec<Prim>, Layout) {
             (false, true) => Titles::Y,
             _ => Titles::None,
         };
-        let (prims, lay) = render_one(&sub, &ser, cell, titles, 0.8);
+        let (prims, lay) = render_one(&sub, &ser, cell, titles, 0.8, k);
         out.extend(prims);
         first.get_or_insert(lay);
     }
@@ -517,18 +538,44 @@ fn dashes(pts: &[Pos2], on: f32, off: f32) -> Vec<Vec<Pos2>> {
     out
 }
 
-fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f32) -> (Vec<Prim>, Layout) {
+fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f32, k: Option<f32>) -> (Vec<Prim>, Layout) {
     let mut out = vec![];
-    let black = Color32::from_rgb(0x2B, 0x2F, 0x36);
+    let fig = k.map(|k| (k, &g.fig));
+    let black = if fig.is_some() { Color32::BLACK } else { Color32::from_rgb(0x2B, 0x2F, 0x36) };
     let grid = Color32::from_rgb(0xEC, 0xEE, 0xF2);
     out.push(Prim::Rect { rect: page, fill: Some(Color32::WHITE), stroke: None });
-    let s = (page.width() / 600.0).clamp(0.6, 2.5) * if zoom < 1.0 { 1.0 / zoom.max(0.5) * 0.6 } else { 1.0 };
+    let s = match fig {
+        // the whole layout follows the type size, so fonts come out in exact points
+        Some((k, f)) => k * f.font_pt / 13.0,
+        None => (page.width() / 600.0).clamp(0.6, 2.5) * if zoom < 1.0 { 1.0 / zoom.max(0.5) * 0.6 } else { 1.0 },
+    };
     let font = 13.0 * s;
+    // line widths: style width 1.5 = the figure's line width; axes and ticks
+    let lw_of = |w: f32| match fig {
+        Some((k, f)) => w / 1.5 * f.line_pt * k,
+        None => w * s,
+    };
+    let axis_w = fig.map(|(k, f)| f.axis_pt * k).unwrap_or(1.2 * s);
+    let show_grid = fig.is_none_or(|(_, f)| f.grid);
     let is_map = series.iter().any(|s| s.kind == PlotKind::Map);
     let map = if is_map { map_grid(series) } else { contour_grid(series) };
-    let right = if map.is_some() { 118.0 } else { 30.0 };
-    let left = if titles == Titles::Both || titles == Titles::Y { 78.0 } else { 58.0 };
-    let bottom = if titles == Titles::Both || titles == Titles::X { 62.0 } else { 40.0 };
+    // figure pages are tighter: no space is wasted at print size
+    let tight_fig = fig.is_some();
+    let right = if map.is_some() { 118.0 } else if tight_fig { 16.0 } else { 30.0 };
+    let with_y = titles == Titles::Both || titles == Titles::Y;
+    let with_x = titles == Titles::Both || titles == Titles::X;
+    let left = match (with_y, tight_fig) {
+        (true, true) => 64.0,
+        (true, false) => 78.0,
+        (false, true) => 46.0,
+        (false, false) => 58.0,
+    };
+    let bottom = match (with_x, tight_fig) {
+        (true, true) => 48.0,
+        (true, false) => 62.0,
+        (false, true) => 34.0,
+        (false, false) => 40.0,
+    };
     let mut frame = Rect::from_min_max(
         pos2(page.left() + left * s, page.top() + 30.0 * s),
         pos2(page.right() - right * s, page.bottom() - bottom * s),
@@ -567,13 +614,13 @@ fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f3
     let lay = Layout { frame, xr, yr, x_log: g.x_log, y_log: g.y_log };
 
     // light grid at the major ticks
-    for &v in &xt {
+    for &v in xt.iter().filter(|_| show_grid) {
         let x = lay.to_screen(v, yr.0).x;
         if x > frame.left() + 1.0 && x < frame.right() - 1.0 {
             out.push(Prim::Line { pts: vec![pos2(x, frame.top()), pos2(x, frame.bottom())], color: grid, width: 1.0 * s });
         }
     }
-    for &v in &yt {
+    for &v in yt.iter().filter(|_| show_grid) {
         let y = lay.to_screen(xr.0, v).y;
         if y > frame.top() + 1.0 && y < frame.bottom() - 1.0 {
             out.push(Prim::Line { pts: vec![pos2(frame.left(), y), pos2(frame.right(), y)], color: grid, width: 1.0 * s });
@@ -641,7 +688,7 @@ fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f3
             Some(st) => rgb(st.color),
             None => rgb(LINE_COLORS[sr.color % LINE_COLORS.len()]),
         };
-        let lw = sr.style.map(|st| st.width).unwrap_or(1.5) * s;
+        let lw = lw_of(sr.style.map(|st| st.width).unwrap_or(1.5));
         let dashed = sr.style.is_some_and(|st| st.dashed);
         let pts: Vec<Pos2> = sr
             .pts
@@ -717,10 +764,10 @@ fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f3
         for seg in split_inside(&pts, &frame) {
             if f.dashed {
                 for d in dashes(&seg, 5.0 * s, 3.0 * s) {
-                    out.push(Prim::Line { pts: d, color: c, width: 1.6 * s });
+                    out.push(Prim::Line { pts: d, color: c, width: lw_of(1.6) });
                 }
             } else {
-                out.push(Prim::Line { pts: seg, color: c, width: 2.0 * s });
+                out.push(Prim::Line { pts: seg, color: c, width: lw_of(2.0) });
             }
         }
     }
@@ -749,18 +796,37 @@ fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f3
         }
     }
 
-    // axes: bottom/left with outward ticks and labels, top/right as plain lines
-    out.push(Prim::Rect { rect: frame, fill: None, stroke: Some((black, 1.2 * s)) });
-    let tick = 6.0 * s;
+    // axes: bottom/left with ticks and labels; top/right as plain lines, or in figure
+    // mode a box with mirrored ticks or an open L frame
+    let boxed = fig.is_none_or(|(_, f)| f.box_frame);
+    if boxed {
+        out.push(Prim::Rect { rect: frame, fill: None, stroke: Some((black, axis_w)) });
+    } else {
+        out.push(Prim::Line { pts: vec![frame.left_top(), frame.left_bottom(), frame.right_bottom()], color: black, width: axis_w });
+    }
+    let tick_in = fig.is_some_and(|(_, f)| f.ticks_in);
+    let tick = match fig {
+        Some((k, f)) => f.font_pt * 0.45 * k,
+        None => 6.0 * s,
+    };
+    // ticks point down/left (out) or up/right (in); labels clear outward ticks only
+    let td = if tick_in { -tick } else { tick };
+    let gap = if tick_in { 0.0 } else { tick };
+    let mirror = fig.is_some() && boxed;
+    let minor_w = if fig.is_some() { axis_w } else { 1.0 * s };
     let xstep = step_of(&xt);
     for &v in &xt {
         let p = lay.to_screen(v, yr.0);
         if p.x < frame.left() - 0.5 || p.x > frame.right() + 0.5 {
             continue;
         }
-        out.push(Prim::Line { pts: vec![p, p + vec2(0.0, tick)], color: black, width: 1.2 * s });
+        out.push(Prim::Line { pts: vec![p, p + vec2(0.0, td)], color: black, width: axis_w });
+        if mirror {
+            let q = pos2(p.x, frame.top());
+            out.push(Prim::Line { pts: vec![q, q - vec2(0.0, td)], color: black, width: axis_w });
+        }
         out.push(Prim::Text {
-            pos: p + vec2(0.0, tick + 3.0 * s),
+            pos: p + vec2(0.0, gap + 3.0 * s),
             text: tick_label(v, xstep),
             size: font,
             color: black,
@@ -777,9 +843,13 @@ fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f3
         if g.hide_y_ticks {
             continue;
         }
-        out.push(Prim::Line { pts: vec![p, p - vec2(tick, 0.0)], color: black, width: 1.2 * s });
+        out.push(Prim::Line { pts: vec![p, p - vec2(td, 0.0)], color: black, width: axis_w });
+        if mirror {
+            let q = pos2(frame.right(), p.y);
+            out.push(Prim::Line { pts: vec![q, q + vec2(td, 0.0)], color: black, width: axis_w });
+        }
         out.push(Prim::Text {
-            pos: p - vec2(tick + 4.0 * s, 0.0),
+            pos: p - vec2(gap + 4.0 * s, 0.0),
             text: tick_label(v, ystep),
             size: font,
             color: black,
@@ -792,7 +862,11 @@ fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f3
         for w in xt.windows(2) {
             let p = lay.to_screen((w[0] + w[1]) / 2.0, yr.0);
             if p.x > frame.left() && p.x < frame.right() {
-                out.push(Prim::Line { pts: vec![p, p + vec2(0.0, tick * 0.5)], color: black, width: 1.0 * s });
+                out.push(Prim::Line { pts: vec![p, p + vec2(0.0, td * 0.5)], color: black, width: minor_w });
+                if mirror {
+                    let q = pos2(p.x, frame.top());
+                    out.push(Prim::Line { pts: vec![q, q - vec2(0.0, td * 0.5)], color: black, width: minor_w });
+                }
             }
         }
     }
@@ -800,17 +874,22 @@ fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f3
         for w in yt.windows(2) {
             let p = lay.to_screen(xr.0, (w[0] + w[1]) / 2.0);
             if p.y > frame.top() && p.y < frame.bottom() {
-                out.push(Prim::Line { pts: vec![p, p - vec2(tick * 0.5, 0.0)], color: black, width: 1.0 * s });
+                out.push(Prim::Line { pts: vec![p, p - vec2(td * 0.5, 0.0)], color: black, width: minor_w });
+                if mirror {
+                    let q = pos2(frame.right(), p.y);
+                    out.push(Prim::Line { pts: vec![q, q + vec2(td * 0.5, 0.0)], color: black, width: minor_w });
+                }
             }
         }
     }
     let xt_title = if g.x_title.is_empty() { "X Axis Title" } else { &g.x_title };
     let yt_title = if g.y_title.is_empty() { "Y Axis Title" } else { &g.y_title };
+    let title_size = if fig.is_some() { font } else { font * 1.15 };
     if matches!(titles, Titles::Both | Titles::X) {
         out.push(Prim::Text {
-            pos: pos2(frame.center().x, page.bottom() - 10.0 * s),
+            pos: pos2(frame.center().x, page.bottom() - if tight_fig { 4.0 } else { 10.0 } * s),
             text: xt_title.into(),
-            size: font * 1.15,
+            size: title_size,
             color: black,
             align: (0.5, 1.0),
             vertical: false,
@@ -818,9 +897,9 @@ fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f3
     }
     if matches!(titles, Titles::Both | Titles::Y) {
         out.push(Prim::Text {
-            pos: pos2(page.left() + 14.0 * s, frame.center().y),
+            pos: pos2(page.left() + if tight_fig { 10.0 } else { 14.0 } * s, frame.center().y),
             text: yt_title.into(),
-            size: font * 1.15,
+            size: title_size,
             color: black,
             align: (0.5, 0.5),
             vertical: true,
@@ -869,7 +948,7 @@ fn render_one(g: &Graph, series: &[Series], page: Rect, titles: Titles, zoom: f3
                         out.push(Prim::Line {
                             pts: vec![mid - vec2(14.0 * s, 0.0), mid + vec2(14.0 * s, 0.0)],
                             color: c,
-                            width: if color.is_none() { 2.0 * s } else { 1.5 * s },
+                            width: if color.is_none() { lw_of(2.0) } else { lw_of(1.5) },
                         });
                     }
                     if let (Some(ci), true) = (color, kind != PlotKind::Line) {
@@ -1459,6 +1538,15 @@ pub fn to_svg(prims: &[Prim], page: Rect) -> String {
                     esc(text)
                 );
             }
+            Prim::Label { pos, text, size, color } => {
+                s += &format!(
+                    "<text x=\"{:.2}\" y=\"{:.2}\" font-size=\"{size:.1}\" font-weight=\"bold\" fill=\"{}\" dominant-baseline=\"hanging\">{}</text>\n",
+                    pos.x - o.x,
+                    pos.y - o.y,
+                    hex(*color),
+                    esc(text)
+                );
+            }
         }
     }
     s += "</svg>\n";
@@ -1467,6 +1555,9 @@ pub fn to_svg(prims: &[Prim], page: Rect) -> String {
 
 /// Width/height of a graph page: 4:3, or one 4:3 cell per gallery panel.
 pub fn page_aspect(g: &Graph) -> f32 {
+    if g.fig.on {
+        return g.fig.width_mm.max(10.0) / g.fig.height_mm.max(10.0);
+    }
     if g.gallery_cols == 0 {
         return 4.0 / 3.0;
     }

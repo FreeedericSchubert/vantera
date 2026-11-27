@@ -5,6 +5,7 @@ mod mapfit_ui;
 mod dialogs;
 mod afm_render;
 mod draw;
+mod figure_ui;
 mod image_ui;
 mod fasthash;
 mod keys;
@@ -198,6 +199,8 @@ enum Dialog {
     AfmChannels(Box<image_ui::ChannelPick>),
     /// The keyboard shortcuts list, where keys are changed (keys.rs).
     Keys(keys::KeysDialog),
+    /// Figure for Publication of a graph (figure_ui.rs).
+    Figure(usize),
 }
 
 enum Action {
@@ -439,6 +442,13 @@ impl App {
                     if let Some((w, _)) = app.doc_list().into_iter().find(|(_, n)| n == name) {
                         app.activate(w);
                     }
+                }
+                None if a == "--figure" => {
+                    // open the Figure dialog on the active graph, or the first one
+                    if app.active_graph().is_none() && !app.project.graphs.is_empty() {
+                        app.activate(Win::Graph(0));
+                    }
+                    app.open_figure();
                 }
                 None if a.starts_with("xunit:") => app.auto_xunit(&a["xunit:".len()..]),
                 None if a.starts_with("view3d:") => app.image_auto(a),
@@ -725,7 +735,7 @@ impl App {
 
     fn open_dialog(&mut self) {
         if let Some(p) = rfd::FileDialog::new()
-            .add_filter("Projects and data", &["oljson", "csv", "txt", "dat", "tsv", "opju", "opj", "vms", "spm", "gsf", "gwy", "ibw", "h5", "jpk", "jpk-qi-image", "sxm", "png", "jpg", "jpeg", "tif", "tiff", "bmp"])
+            .add_filter("Projects and data", &["oljson", "csv", "txt", "dat", "tsv", "opju", "opj", "vms", "jdx", "dx", "jcamp", "spc", "wdf", "spe", "xy", "spm", "gsf", "gwy", "ibw", "h5", "jpk", "jpk-qi-image", "sxm", "png", "jpg", "jpeg", "tif", "tiff", "bmp"])
             .add_filter("All files", &["*"])
             .pick_file()
         {
@@ -735,7 +745,9 @@ impl App {
 
     fn import_dialog(&mut self) {
         if let Some(p) = rfd::FileDialog::new()
-            .add_filter("ASCII / CSV / VAMAS", &["csv", "txt", "dat", "tsv", "asc", "prn", "vms"])
+            .add_filter("Spectra and tables", &[&["csv", "txt", "dat", "tsv", "asc", "prn", "vms"], data::SPECTRUM_EXTS].concat())
+            .add_filter("Raman / PL (JCAMP-DX, SPC, WiRE, LightField)", &["jdx", "dx", "jcamp", "spc", "wdf", "spe"])
+            .add_filter("XPS (VAMAS, SPECS .xy, Scienta .txt)", &["vms", "xy", "txt"])
             .add_filter("All files", &["*"])
             .pick_file()
         {
@@ -792,6 +804,25 @@ impl App {
         }
     }
 
+    /// Adds imported workbooks; an untouched empty Book1 is replaced.
+    fn add_imported_books(&mut self, books: Vec<Workbook>) {
+        if self.project.books.len() == 1
+            && self.project.graphs.is_empty()
+            && self.project.reports.is_empty()
+            && self.project.books[0].data_rows() == 0
+        {
+            self.project.books.clear();
+            self.books_ui.clear();
+            self.tabs.clear();
+        }
+        for mut wb in books {
+            if self.project.books.iter().any(|b| b.name == wb.name) {
+                wb.name = self.next_name("Book");
+            }
+            self.add_book(wb);
+        }
+    }
+
     fn import_path(&mut self, p: PathBuf) {
         let bytes = match std::fs::read(&p) {
             Ok(b) => b,
@@ -803,26 +834,24 @@ impl App {
         if self.project.books.iter().any(|b| b.name == name) {
             name = self.next_name("Book");
         }
+        let stem = p.file_stem().and_then(|s| s.to_str()).unwrap_or("Spectrum").to_string();
+        let ext = p.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
+        // instrument formats: JCAMP-DX, SPC, WDF, SPE, SPECS .xy, Scienta .txt
+        if let Some(res) = data::import_spectrum_file(&stem, &ext, &bytes) {
+            return match res {
+                Ok(books) => {
+                    let n = books.len();
+                    self.add_imported_books(books);
+                    self.status = format!("Imported {} ({n} workbook{})", p.display(), if n == 1 { "" } else { "s" });
+                }
+                Err(e) => self.message("Import", format!("Couldn't read {}:\n{e}", p.display())),
+            };
+        }
         if crate::engine::vamas::is_vamas(&text) {
-            let stem = p.file_stem().and_then(|s| s.to_str()).unwrap_or("VAMAS").to_string();
             return match data::import_vamas(&stem, &text) {
                 Ok(books) => {
-                    if self.project.books.len() == 1
-                        && self.project.graphs.is_empty()
-                        && self.project.reports.is_empty()
-                        && self.project.books[0].data_rows() == 0
-                    {
-                        self.project.books.clear();
-                        self.books_ui.clear();
-                        self.tabs.clear();
-                    }
                     let n = books.len();
-                    for mut wb in books {
-                        if self.project.books.iter().any(|b| b.name == wb.name) {
-                            wb.name = self.next_name("Book");
-                        }
-                        self.add_book(wb);
-                    }
+                    self.add_imported_books(books);
                     self.status = format!("Imported {} ({n} VAMAS blocks, one workbook each)", p.display());
                 }
                 Err(e) => self.message("Import", format!("Couldn't read the VAMAS file:\n{e}")),

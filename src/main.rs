@@ -5,6 +5,7 @@ mod app;
 mod data;
 mod engine;
 mod expr;
+mod figure;
 mod fit;
 mod graph;
 mod icon;
@@ -22,7 +23,7 @@ fn main() -> eframe::Result {
     while let Some(a) = args.next() {
         match a.as_str() {
             "--screenshot" => screenshot = args.next().map(std::path::PathBuf::from),
-            "--raman" | "--pl" | "--strain" | "--strain-dialog" | "--map" | "--map-dialog" | "--advfit" | "--advfit-run" | "--mapfit" | "--mapfit-run" | "--xps" | "--xps-run" | "--afm-auto" | "--optical-auto" | "--3d" | "--faceted" | "--overlay" | "--correlate" | "--dark" | "--light" => auto.push(a),
+            "--raman" | "--pl" | "--strain" | "--strain-dialog" | "--map" | "--map-dialog" | "--advfit" | "--advfit-run" | "--mapfit" | "--mapfit-run" | "--xps" | "--xps-run" | "--afm-auto" | "--optical-auto" | "--3d" | "--faceted" | "--overlay" | "--correlate" | "--dark" | "--light" | "--figure" => auto.push(a),
             "--rsf" => auto.extend(args.next().map(|n| format!("rsf:{n}"))),
             // draw the spectral graphs in another X unit: ev, nm, cm-1, mev, wn (append +j for the Jacobian)
             "--xunit" => auto.extend(args.next().map(|n| format!("xunit:{n}"))),

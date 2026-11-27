@@ -3,6 +3,7 @@
 
 pub mod afm;
 pub mod afm_files;
+pub mod spectra_files;
 pub mod vamas;
 pub mod baseline;
 pub mod fitting;
