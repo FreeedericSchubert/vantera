@@ -4,25 +4,44 @@ Analysis software for 2D materials. Vantera brings Raman, photoluminescence, XPS
 into one desktop app: open a folder of spectra or a height image, run the analysis, and get the
 fits, tables and figures ready for a paper.
 
-**Website:** https://OWNER.github.io/vantera · **Downloads:** [releases](https://github.com/OWNER/vantera/releases/latest)
+**Website:** https://freeedericschubert.github.io/vantera · **Downloads:** [releases](https://github.com/FreeedericSchubert/vantera/releases/latest)
 
 ![Raman fits of a MoS₂ monolayer and pyramid](site/public/raman.png)
 
 ## What it does
 - **Raman:** two-mode Voigt fits (E2g/A1g, E′/A1′, G/2D) with presets for MoS₂, WS₂, MoSe₂, WSe₂,
   graphene and hBN; galleries and overlays; strain and doping from peak shifts; Raman maps.
+  Opens Renishaw WiRE, GRAMS SPC, JCAMP-DX and Princeton SPE files directly.
 - **Photoluminescence:** trion / A / B exciton deconvolution; wavelength files converted to energy
-  with the λ²/hc Jacobian; X axis in eV, nm, cm⁻¹ or meV.
+  with the λ²/hc Jacobian; X axis in eV, nm, cm⁻¹ or meV; reads the same instrument files as Raman.
 - **Advanced fitting:** Gaussian, Lorentzian, Voigt, pseudo-Voigt, Fano and asymmetric shapes;
   polynomial, ALS, airPLS, spline and Shirley baselines; shared and linked parameters; standard
   errors, confidence intervals, AIC/BIC and bootstrap.
-- **XPS:** VAMAS (.vms) import, Shirley background, doublet fits, atomic % and charge correction.
+- **XPS:** VAMAS, PHI MultiPak (.spe), SPECS Prodigy (.xy) and Scienta SES (.txt) import; Shirley
+  background, doublet fits, atomic % and charge correction.
 - **AFM and optical:** Gwyddion, Asylum, Bruker, JPK and Nanonis files; levelling, grains, flake
   thickness, step heights and 3D views; optical contrast.
-- **Graphs and data:** workbooks with formulas and statistics, PNG/SVG export at any size,
-  colour-blind-safe colours by default (Okabe–Ito lines, Cividis maps).
+- **Graphs and data:** workbooks with formulas and statistics; line, scatter, column, contour and
+  map plots; colour-blind-safe colours by default (Okabe–Ito lines, Cividis maps).
+- **Figures for publication:** presets for Nature, Science, ACS, RSC, Elsevier, Wiley, APS, AIP and
+  IOP set the page size in mm, text and line widths in pt and the panel letter, with a warning
+  below the journal's minimum text size; export as vector PDF or SVG, or TIFF or PNG at 300, 600
+  or 1200 dpi.
 
 The numerical methods and every default value are listed in [MECHANICS.md](MECHANICS.md).
+
+## File formats
+| Data | Formats |
+|---|---|
+| Spectra and tables | `.txt` `.csv` `.tsv` `.dat` `.asc` `.prn` `.xyz`, two- or multi-column, with or without headers |
+| Raman / PL | Renishaw WiRE `.wdf` (spectra, maps, series), GRAMS `.spc`, JCAMP-DX `.jdx` `.dx`, Princeton `.spe`, LabSpec text exports |
+| XPS | VAMAS `.vms`, PHI MultiPak `.spe`, SPECS Prodigy `.xy`, Scienta SES `.txt` |
+| AFM / SPM | Gwyddion `.gwy` `.gsf`, Asylum `.ibw` `.h5`, Bruker `.spm` `.001`…, JPK `.jpk`, Nanonis `.sxm` |
+| Images | `.tif` `.png` `.jpg` `.bmp` |
+| Export | PDF, SVG, TIFF and PNG figures, CSV tables, Vantera projects |
+
+The readers are tested on the public test files of rosettasciio, spc, jcamp and pynxtools-xps;
+the Renishaw WDF values match rosettasciio's reference values.
 
 ## Install
 **Debian / Ubuntu:** download `vantera_<version>_amd64.deb` from the releases page, then
@@ -47,7 +66,7 @@ right-click ▸ Open (or Open Anyway in System Settings ▸ Privacy & Security).
 
 **From source:** needs Rust 1.95 or newer.
 ```bash
-git clone https://github.com/OWNER/vantera
+git clone https://github.com/FreeedericSchubert/vantera
 cd vantera
 cargo build --release
 ./target/release/vantera
