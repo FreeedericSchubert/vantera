@@ -1,11 +1,21 @@
 # Changelog
 
 ## Unreleased
+### Added
+- Figure for Publication (File ▸ Export, Graph menu): journal presets (Nature, Science, ACS, RSC,
+  Elsevier, Wiley, APS, AIP, IOP, thesis A4), size in mm, text and lines in pt, box or open
+  frame, ticks in or out, panel letters, and export to vector PDF and SVG or to TIFF and PNG at
+  300–1200 dpi. Text uses the bundled Liberation Sans (Helvetica metrics, SIL OFL).
+- Raman/PL files: Renishaw WiRE `.wdf` (spectra, maps, series), GRAMS `.spc` (new and old
+  format), JCAMP-DX `.jdx`/`.dx`, Princeton Instruments `.spe`.
+- XPS files: PHI MultiPak `.spe`, SPECS Prodigy `.xy` (separate scans averaged, loop cycles as
+  columns), Scienta SES `.txt` (sequence iterations as columns).
+
 ### Changed
 - Colour-blind-safe defaults: curves use the Okabe–Ito palette, maps, contours and AFM images use
   Cividis. The rainbow palettes (Turbo, Jet) are still available and are labelled as not
   colour-blind safe.
-- The website is a marimo notebook with live unit and peak-shape calculators.
+- The website is a static page (site/index.html); the marimo notebook moves to /notebook/.
 
 ### Fixed
 - Malformed or hostile files (AFM/SPM, TIFF, VAMAS, projects) fail with an error instead of

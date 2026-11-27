@@ -279,6 +279,57 @@ pub fn import_vamas(stem: &str, text: &str) -> Result<Vec<Workbook>, String> {
         .collect())
 }
 
+/// Extensions of the spectrum formats read by `import_spectrum_file` (Scienta .txt is found by content).
+pub const SPECTRUM_EXTS: &[&str] = &["jdx", "dx", "jcamp", "spc", "wdf", "spe", "xy"];
+
+/// Spectrum files by content and extension: JCAMP-DX, GRAMS .spc, Renishaw .wdf, Princeton .spe,
+/// SPECS .xy, Scienta .txt. One workbook per spectrum; series that share X (map points, CCD
+/// rows, sub-files) are Y columns of one workbook. None: not one of these formats (fall back to ASCII).
+pub fn import_spectrum_file(stem: &str, ext: &str, bytes: &[u8]) -> Option<Result<Vec<Workbook>, String>> {
+    use crate::engine::spectra_files as sf;
+    let ext = ext.to_ascii_lowercase();
+    let parsed = match ext.as_str() {
+        "spc" => sf::parse_spc(bytes),
+        "wdf" => sf::parse_wdf(bytes),
+        "spe" => sf::parse_spe(bytes),
+        e => sf::parse_text(&String::from_utf8_lossy(bytes), matches!(e, "jdx" | "dx" | "jcamp"))?,
+    };
+    Some(parsed.and_then(|v| {
+        if v.is_empty() {
+            return Err("the file holds no spectra".into());
+        }
+        let single = v.len() == 1;
+        Ok(v.iter().enumerate().map(|(i, s)| spectrum_workbook(stem, s, single, i)).collect())
+    }))
+}
+
+fn spectrum_workbook(stem: &str, s: &crate::engine::spectra_files::Spectrum, single: bool, i: usize) -> Workbook {
+    let cell = |v: &f64| if v.is_finite() { fmt_num(*v) } else { String::new() };
+    let name = match (single, s.name.is_empty()) {
+        (true, _) => stem.to_string(),
+        (false, true) => format!("{stem} {}", i + 1),
+        (false, false) => format!("{stem} {}", s.name),
+    };
+    let mut wb = Workbook::new(&name);
+    wb.columns.truncate(1);
+    wb.columns[0].long_name = s.x_label.clone();
+    wb.columns[0].units = s.x_unit.clone();
+    wb.columns[0].cells = s.x.iter().map(cell).collect();
+    for (k, (sname, y)) in s.ys.iter().enumerate() {
+        let mut c = Column::new(&col_letter(k + 1), Designation::Y);
+        c.long_name = if sname.is_empty() { s.y_label.clone() } else { format!("{} {sname}", s.y_label) };
+        c.units = s.y_unit.clone();
+        c.cells = y.iter().map(cell).collect();
+        wb.columns.push(c);
+    }
+    if wb.columns.len() == 1 {
+        wb.columns.push(Column::new("B", Designation::Y));
+    }
+    wb.rows = wb.rows.max(s.x.len());
+    wb.meta = s.meta.clone();
+    wb
+}
+
 pub fn import_ascii(name: &str, text: &str) -> Result<Workbook, String> {
     // '#' lines are instrument metadata (LabSpec: #Laser=…, #Date=…), not column labels
     let meta: Vec<(String, String)> = text

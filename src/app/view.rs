@@ -82,6 +82,9 @@ impl App {
                     if ui.button("Graph as SVG…").clicked() {
                         self.export_graph(true);
                     }
+                    if ui.button("Figure for Publication (PDF, TIFF, PNG, SVG)…").clicked() {
+                        self.open_figure();
+                    }
                 });
                 ui.separator();
                 if self.cmd_button(ui, Cmd::Quit) {
@@ -149,6 +152,9 @@ impl App {
             ui.menu_button("Graph", |ui| {
                 if ui.button("Axes, Titles and Legend…").clicked() {
                     self.open_graph_props();
+                }
+                if ui.button("Figure for Publication…").on_hover_text("Journal presets: size in mm, text in pt, PDF/TIFF export").clicked() {
+                    self.open_figure();
                 }
                 if ui.add(egui::Button::new("Rescale to Show All").shortcut_text(self.key_text(ui.ctx(), Cmd::Rescale))).clicked() {
                     if let Some(g) = self.active_graph() {
@@ -782,6 +788,10 @@ impl App {
             if ui.button("Linear Fit").clicked() {
                 self.actions.push(Action::LinearFit(FuncKind::Line));
                 ui.close();
+            }
+            if ui.button("Figure for Publication…").clicked() {
+                ui.close();
+                self.open_figure();
             }
             ui.separator();
             if ui.button("Export as PNG…").clicked() {

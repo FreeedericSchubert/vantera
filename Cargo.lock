@@ -3551,9 +3551,12 @@ dependencies = [
  "epaint_default_fonts",
  "hdf5-reader",
  "image",
+ "png",
  "rfd",
  "serde",
  "serde_json",
+ "tiff",
+ "tiny-skia",
 ]
 
 [[package]]

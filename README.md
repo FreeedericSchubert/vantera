@@ -63,8 +63,11 @@ cargo clippy --release
 The GitHub Actions workflows run the tests, clippy and `cargo audit` on every push
 (`.github/workflows/ci.yml`), build the Windows and macOS packages (`windows.yml`, `macos.yml`, also
 runnable by hand), build all release files when a `v*` tag is pushed (`release.yml`)
-and publish the website, a [marimo](https://marimo.io) notebook in `site/notebook.py`, to GitHub
-Pages (`pages.yml`).
+and publish the website (`site/index.html`) and a [marimo](https://marimo.io) notebook
+(`site/notebook.py`, under `/notebook/`) to GitHub Pages (`pages.yml`).
+
+To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). For help, support and how decisions are
+made, see [SUPPORT.md](SUPPORT.md).
 
 ## Citing
 If you use Vantera in published work, please cite it; see [CITATION.cff](CITATION.cff)

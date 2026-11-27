@@ -147,6 +147,12 @@ pub(super) fn paint(p: &egui::Painter, prims: &[Prim]) {
                 }
                 p.add(egui::Shape::mesh(mesh));
             }
+            Prim::Label { pos, text, size, color } => {
+                // bold by drawing twice, a hair apart
+                for dx in [0.0, (size * 0.04).max(0.5)] {
+                    p.text(*pos + vec2(dx, 0.0), Align2::LEFT_TOP, text, FontId::proportional(*size), *color);
+                }
+            }
             Prim::Text { pos, text, size, color, align, vertical } => {
                 let font = FontId::proportional(*size);
                 if *vertical {
