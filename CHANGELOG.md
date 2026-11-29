@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 ### Added
 - Figure for Publication (File ▸ Export, Graph menu): journal presets (Nature, Science, ACS, RSC,
   Elsevier, Wiley, APS, AIP, IOP, thesis A4), size in mm, text and lines in pt, box or open

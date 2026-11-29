@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vantera: analysis software for 2D materials">
 <meta property="og:description" content="Raman, PL, XPS and AFM analysis of 2D materials in one desktop app for Linux, Windows and macOS. Open source, MIT license.">
-<meta property="og:image" content="https://freeedericschubert.github.io/vantera/public/hero3d.png">
+<meta property="og:image" content="https://freeedericschubert.github.io/vantera/public/hero.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 /* Colours, type and radii from the Vantera design system (the app's c_*() colours in src/app.rs).
@@ -125,9 +125,9 @@ footer p { margin: 4px 0; }
         <a class="btn primary" href="#download">Download</a>
         <a class="btn" data-repo href="https://github.com/FreeedericSchubert/vantera">Source code on GitHub</a>
       </div>
-      <p class="small" style="margin-top:14px">Version 0.2.1 · Linux, Windows and macOS · open source (MIT)</p>
+      <p class="small" style="margin-top:14px">Version 0.3.0 · Linux, Windows and macOS · open source (MIT)</p>
     </div>
-    <img src="public/hero3d.png" width="1500" height="1000" alt="3D view of an AFM height map of hBN flakes, rendered by Vantera">
+    <img src="public/hero.png" width="1600" height="1000" alt="Vantera in the dark theme: AFM height map of hBN flakes with detected grains and a height profile">
   </div>
 
   <section id="features">
@@ -207,8 +207,8 @@ footer p { margin: 4px 0; }
       </div>
 
       <div class="shot">
-        <figure><img src="public/figure.png" width="1200" height="750" loading="lazy" alt="Figure for Publication dialog with the Nature single-column preset and a scaled preview of a Raman plot">
-          <figcaption>Nature single column: 89 mm wide, 7 pt text, preview at print proportions.</figcaption></figure>
+        <figure><img src="public/figure.png" width="1200" height="750" loading="lazy" alt="Figure for Publication dialog with the Nature single-column preset and a two-panel XPS figure: Mo 3d fit and residual">
+          <figcaption>Li-intercalated MoS₂, Mo 3d fit and residual as a Nature single-column figure: 89 mm wide, 7 pt text.</figcaption></figure>
         <div><h3>Figures for publication</h3>
           <p>Pick a journal and a column width. Vantera sets the page size in mm, the text and line widths in pt and the panel letter, and warns when the text drops below the journal's minimum.</p>
           <p>Export as vector PDF or SVG with Helvetica-metric text, or as TIFF or PNG at 300, 600 or 1200 dpi.</p></div>
@@ -283,16 +283,16 @@ footer p { margin: 4px 0; }
       <p class="sub">Vantera is a single program that needs no other installation. All files are on the <a data-repo-releases href="https://github.com/FreeedericSchubert/vantera/releases/latest">releases page</a>.</p>
       <div class="dl">
         <div class="card"><h3>Windows 10 / 11</h3>
-          <p class="small">Archive <code>vantera-0.2.1-windows-x86_64.zip</code>. Unzip it and run <code>vantera.exe</code>. SmartScreen may ask once: More info ▸ Run anyway.</p></div>
+          <p class="small">Archive <code>vantera-0.3.0-windows-x86_64.zip</code>. Unzip it and run <code>vantera.exe</code>. SmartScreen may ask once: More info ▸ Run anyway.</p></div>
         <div class="card"><h3>macOS 11+</h3>
-          <p class="small">Disk image <code>vantera-0.2.1-macos-universal.dmg</code> for Apple silicon and Intel. Drag Vantera to Applications; open it the first time with right-click ▸ Open.</p></div>
+          <p class="small">Disk image <code>vantera-0.3.0-macos-universal.dmg</code> for Apple silicon and Intel. Drag Vantera to Applications; open it the first time with right-click ▸ Open.</p></div>
         <div class="card"><h3>Debian / Ubuntu</h3>
-          <p class="small">Package <code>vantera_0.2.1_amd64.deb</code></p>
-          <pre><code>sudo apt install ./vantera_0.2.1_amd64.deb</code></pre></div>
+          <p class="small">Package <code>vantera_0.3.0_amd64.deb</code></p>
+          <pre><code>sudo apt install ./vantera_0.3.0_amd64.deb</code></pre></div>
         <div class="card"><h3>Any Linux</h3>
-          <p class="small">Archive <code>vantera-0.2.1-linux-x86_64.tar.gz</code>. Run it from the folder, or install it for your user without a password:</p>
-          <pre><code>tar xzf vantera-0.2.1-linux-x86_64.tar.gz
-cd vantera-0.2.1-linux-x86_64
+          <p class="small">Archive <code>vantera-0.3.0-linux-x86_64.tar.gz</code>. Run it from the folder, or install it for your user without a password:</p>
+          <pre><code>tar xzf vantera-0.3.0-linux-x86_64.tar.gz
+cd vantera-0.3.0-linux-x86_64
 ./install.sh</code></pre></div>
         <div class="card"><h3>From source</h3>
           <p class="small">Needs Rust 1.95 or newer.</p>

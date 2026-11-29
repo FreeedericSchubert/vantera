@@ -94,8 +94,9 @@ If you use Vantera in published work, please cite it; see [CITATION.cff](CITATIO
 
 ## Screenshot data
 The screenshots use public datasets: Zenodo records
-[10.5281/zenodo.5866629](https://doi.org/10.5281/zenodo.5866629) (MoS₂ Raman) and
-[10.5281/zenodo.1312844](https://doi.org/10.5281/zenodo.1312844) (hBN AFM), both CC BY 4.0.
+[10.5281/zenodo.5866629](https://doi.org/10.5281/zenodo.5866629) (MoS₂ Raman),
+[10.5281/zenodo.1312844](https://doi.org/10.5281/zenodo.1312844) (hBN AFM) and
+[10.5281/zenodo.10389596](https://doi.org/10.5281/zenodo.10389596) (MoS₂ XPS), all CC BY 4.0.
 
 ## License
 MIT, see [LICENSE](LICENSE).

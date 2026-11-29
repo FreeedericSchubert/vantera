@@ -1,6 +1,6 @@
 [package]
 name = "vantera"
-version = "0.2.1"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.95"
 description = "Analysis software for 2D materials: Raman, PL, XPS and AFM"

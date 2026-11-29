@@ -12,7 +12,7 @@ def _():
 
     # one place to set the GitHub repository
     REPO = "OWNER/vantera"
-    VERSION = "0.2.1"
+    VERSION = "0.3.0"
     # Okabe–Ito, the palette Vantera uses by default (colour-blind safe)
     OI = ["#000000", "#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#F0E442"]
     HC_EV_NM = 1239.841984
