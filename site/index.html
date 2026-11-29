@@ -108,7 +108,6 @@ footer p { margin: 4px 0; }
       <a href="#features">Features</a>
       <a href="#tour">Tour</a>
       <a href="#validation">Validation</a>
-      <a href="#build">How it's built</a>
       <a href="#download">Download</a>
       <a href="notebook/">Interactive notebook</a>
     </nav>
@@ -231,33 +230,6 @@ footer p { margin: 4px 0; }
       </table>
       <p class="small" style="margin-top:12px">The checks also turned up cases that Vantera now handles: nm-axis PL files, VAMAS files that end early, and AFM maps stitched from tiles.</p>
       <p class="small">The instrument-file readers were also run on the public test files of open-source projects (rosettasciio, spc, jcamp, pynxtools-xps). The Renishaw WDF values match rosettasciio's reference values exactly.</p>
-    </div>
-  </section>
-
-  <section id="build">
-    <div class="wrap">
-      <h2>How it's built</h2>
-      <p class="sub">Vantera is written in Rust as one native program. It needs no Python, no runtime and no licence server.</p>
-      <div class="stats">
-        <div class="stat"><b>24k</b><span>lines of Rust</span></div>
-        <div class="stat"><b>118</b><span>unit tests</span></div>
-        <div class="stat"><b>3</b><span>platforms from one code base</span></div>
-        <div class="stat"><b>MIT</b><span>open-source licence</span></div>
-      </div>
-      <div class="grid">
-        <div class="card"><h3>Engine</h3><ul>
-          <li>Levenberg–Marquardt fitter with standard errors scaled by reduced χ²</li>
-          <li>Own readers for Renishaw, GRAMS, JCAMP-DX, Princeton, VAMAS, PHI, SPECS, Scienta, Gwyddion, Asylum, Bruker, JPK and Nanonis files</li>
-          <li>Physics in the analysis: λ²/hc Jacobian, Shirley background, spin–orbit doublets</li></ul></div>
-        <div class="card"><h3>Interface</h3><ul>
-          <li>Immediate-mode GUI (egui/eframe) with GPU rendering</li>
-          <li>Colour-blind-safe defaults: Okabe–Ito lines, Cividis maps</li>
-          <li>Light and dark themes, keyboard shortcuts, drag and drop</li></ul></div>
-        <div class="card"><h3>Engineering</h3><ul>
-          <li>GitHub Actions: tests, Clippy, minimum Rust version and a dependency security audit</li>
-          <li>Automatic Windows (.exe), macOS (universal .dmg) and Linux (.deb, .tar.gz) builds</li>
-          <li>Tagged releases with checksums and a changelog</li></ul></div>
-      </div>
     </div>
   </section>
 
