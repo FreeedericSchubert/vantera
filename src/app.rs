@@ -1,6 +1,7 @@
 //! Main window state: project, files, analysis and the frame loop.
 
 mod advfit_ui;
+mod bias_ui;
 mod mapfit_ui;
 mod dialogs;
 mod afm_render;
@@ -197,6 +198,8 @@ enum Dialog {
     AdvFit(Box<advfit_ui::AdvFit>),
     /// Which channels of a multi-channel AFM file to open (image_ui.rs).
     AfmChannels(Box<image_ui::ChannelPick>),
+    /// Bias series of current maps (bias_ui.rs).
+    Bias(Box<bias_ui::BiasUi>),
     /// The keyboard shortcuts list, where keys are changed (keys.rs).
     Keys(keys::KeysDialog),
     /// Figure for Publication of a graph (figure_ui.rs).
@@ -415,7 +418,10 @@ impl App {
         let mapfit = auto.iter().find(|a| a.starts_with("--mapfit")).cloned();
         let xps = auto.iter().find(|a| a.starts_with("--xps")).cloned();
         let rsf = auto.iter().find_map(|a| a.strip_prefix("rsf:")).map(std::path::PathBuf::from);
-        if let Some(a) = mapfit {
+        let spots: Vec<&str> = auto.iter().filter_map(|a| a.strip_prefix("bias-spot:")).collect();
+        if auto.iter().any(|a| a == "--bias") {
+            app.auto_bias(open, &spots);
+        } else if let Some(a) = mapfit {
             app.auto_advfit(a == "--mapfit-run", open.into_iter().next(), None);
         } else if auto.iter().any(|a| a == "--map-dialog") {
             app.open_la_maps(open);
@@ -573,7 +579,7 @@ impl App {
 
     /// Dialogs that point at a workbook, graph or image by position can't stay open when those move.
     fn close_index_dialogs(&mut self) {
-        if !matches!(self.dialog, None | Some(Dialog::Message(..)) | Some(Dialog::About) | Some(Dialog::Keys(_))) {
+        if !matches!(self.dialog, None | Some(Dialog::Message(..)) | Some(Dialog::About) | Some(Dialog::Keys(_)) | Some(Dialog::Bias(_))) {
             self.dialog = None;
         }
     }

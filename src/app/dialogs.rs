@@ -27,6 +27,9 @@ impl App {
             Dialog::AfmChannels(cp) => {
                 win("Open AFM channels").show(ctx, |ui| keep = self.channel_pick_dialog(ui, cp));
             }
+            Dialog::Bias(b) => {
+                win(bias_ui::TITLE).show(ctx, |ui| keep = self.bias_dialog(ui, b));
+            }
             Dialog::Figure(g) => {
                 let g = *g;
                 win("Figure for Publication").show(ctx, |ui| keep = self.figure_dialog(ui, g));
