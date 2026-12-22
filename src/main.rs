@@ -23,12 +23,14 @@ fn main() -> eframe::Result {
     while let Some(a) = args.next() {
         match a.as_str() {
             "--screenshot" => screenshot = args.next().map(std::path::PathBuf::from),
-            "--raman" | "--pl" | "--strain" | "--strain-dialog" | "--map" | "--map-dialog" | "--advfit" | "--advfit-run" | "--mapfit" | "--mapfit-run" | "--xps" | "--xps-run" | "--afm-auto" | "--optical-auto" | "--3d" | "--faceted" | "--overlay" | "--correlate" | "--dark" | "--light" | "--figure" => auto.push(a),
+            "--raman" | "--pl" | "--strain" | "--strain-dialog" | "--map" | "--map-dialog" | "--advfit" | "--advfit-run" | "--mapfit" | "--mapfit-run" | "--xps" | "--xps-run" | "--afm-auto" | "--optical-auto" | "--3d" | "--faceted" | "--overlay" | "--correlate" | "--bias" | "--dark" | "--light" | "--figure" => auto.push(a),
             "--rsf" => auto.extend(args.next().map(|n| format!("rsf:{n}"))),
             // draw the spectral graphs in another X unit: ev, nm, cm-1, mev, wn (append +j for the Jacobian)
             "--xunit" => auto.extend(args.next().map(|n| format!("xunit:{n}"))),
             // 3D view angles in degrees: yaw,pitch[,exaggeration]
             "--view3d" => auto.extend(args.next().map(|n| format!("view3d:{n}"))),
+            // spots for --bias, nm from the top left corner of the map: x,y,radius
+            "--bias-spot" => auto.extend(args.next().map(|n| format!("bias-spot:{n}"))),
             "--show" => auto.extend(args.next().map(|n| format!("show:{n}"))),
             // write the open AFM map (2D, or 3D after --3d) as a high-resolution PNG
             "--export-afm" => auto.extend(args.next().map(|n| format!("export-afm:{n}"))),

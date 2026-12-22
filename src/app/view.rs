@@ -216,6 +216,9 @@ impl App {
                 if ui.button("Open AFM height map (.gsf, text, image)…").clicked() {
                     self.open_afm_dialog();
                 }
+                if ui.button("Bias series of current maps (C-AFM)…").on_hover_text("Folders of Asylum .ibw scans of one area at different bias: drift alignment, I–V curves of picked spots, constant-factor test").clicked() {
+                    self.open_bias_dialog();
+                }
                 if ui.button("Open optical microscope image…").clicked() {
                     self.open_optical_dialog();
                 }

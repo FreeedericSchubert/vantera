@@ -21,6 +21,9 @@ fits, tables and figures ready for a paper.
   background, doublet fits, atomic % and charge correction.
 - **AFM and optical:** Gwyddion, Asylum, Bruker, JPK and Nanonis files; levelling, grains, flake
   thickness, step heights and 3D views; optical contrast.
+- **Conductive AFM:** bias series of current maps (Asylum .ibw): drift alignment, current-voltage
+  curves of picked spots against their surroundings, and a test whether a spot only multiplies the
+  local current by a constant factor.
 - **Graphs and data:** workbooks with formulas and statistics; line, scatter, column, contour and
   map plots; colour-blind-safe colours by default (Okabe–Ito lines, Cividis maps).
 - **Figures for publication:** presets for Nature, Science, ACS, RSC, Elsevier, Wiley, APS, AIP and

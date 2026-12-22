@@ -963,6 +963,23 @@ fn ns_channel(bytes: &[u8], s: &NsSection, scanner: Option<&NsSection>, scanlist
 
 // ---------------------------------------------------------------- Igor binary wave (Asylum Research)
 
+/// The text note of an Igor wave v5: instrument settings as "key: value" lines.
+pub fn ibw_note(bytes: &[u8]) -> Result<String, String> {
+    let bad = || "not an Igor binary wave version 5".to_string();
+    let le = *bytes.first().ok_or_else(bad)? != 0;
+    let u32_at = |o: usize| -> Option<usize> {
+        let b: [u8; 4] = bytes.get(o..o + 4)?.try_into().ok()?;
+        Some(if le { u32::from_le_bytes(b) } else { u32::from_be_bytes(b) } as usize)
+    };
+    if bytes.get(..2) != Some(if le { &[5, 0] } else { &[0, 5] }) {
+        return Err(bad());
+    }
+    let (Some(wfm), Some(formula), Some(note)) = (u32_at(4), u32_at(8), u32_at(12)) else { return Err(bad()) };
+    let p = wfm.checked_add(64).and_then(|v| v.checked_add(formula)).ok_or_else(bad)?;
+    let b = p.checked_add(note).and_then(|e| bytes.get(p..e)).ok_or_else(bad)?;
+    Ok(b.iter().map(|&c| c as char).collect())
+}
+
 /// Igor Pro binary wave version 5 (.ibw), as Asylum Research MFP-3D / Cypher save images: one
 /// wave of x × y × channels, channel names from the third dimension's labels, units from the
 /// wave note ("<name>Unit") or the name. The first stored row is the bottom of the image.

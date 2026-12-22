@@ -230,6 +230,27 @@ Spectroscopy ▸ Advanced spectral fitting. The plan and its limitations are in 
 | Trace: lowest point = 0 | profile z − min(profile z), before the step height | definition |
 | Default channel ticked | first forward height / topography / Z channel | estimated |
 
+## Bias series of current maps (C-AFM)
+
+Microscopy ▸ Bias series of current maps, or `--bias FOLDER… [--bias-spot X,Y,R]…` (nm from the top left
+corner of the map). Code: `src/engine/bias.rs`.
+
+| Value | Setting | Source |
+|---|---|---|
+| Files and order | every current channel (unit A) of Asylum `.ibw` scans, bias = `SurfaceVoltage` of the file note; sorted by the time in the note, else by file name | estimated |
+| Sweeps | a new sweep starts where the bias turns round; scans at the turning bias are split at a pause > 1.5 × the median step, else in the middle | estimated |
+| Current offset | median current of the 0 V scans of the sweep, subtracted | estimated |
+| Alignment feature | \|d/dx\| of the mean current smoothed with σ 0.8 nm, each line divided by 1.4826 × its median | estimated |
+| Alignment matches | cross-correlation peak within 1.5 nm (reference image) or 0.4 nm (scans 1 and 2 apart) of the current estimate, kept if the normalised cross-correlation of the overlap ≥ 0.30; assumed errors 0.15 and 0.10 nm | estimated |
+| Atomic lattice | used when a pixel is < 1/4 lattice constant (default 0.316 nm, MoS₂): ring at 2/(√3 a) with relative σ 0.12, scans 1–3 apart, within 0.45 a, error 0.02 nm × √distance | estimated |
+| Drift solution | least squares over all scans, prior on the drift acceleration 0.1 nm/min², matches off by > 4σ dropped, 3 passes with a reference from the clearest quarter of the scans | estimated |
+| Background of a spot | mean over the ring 1.5–2.5 radii, without pixels closer than 1.5 radii to other spots; needs ≥ 3 spot and ≥ 10 ring pixels | estimated |
+| Spot at the edge | left out of a scan when its centre is closer to the edge than its radius or 10 % of the frame, whichever is smaller | estimated |
+| ln ratio | ln(I spot / I background) per scan, then averaged; empty where a current is < 5 pA or the signs differ | estimated |
+| Constant-factor test | I spot = a + k · I background per sweep, −2.0 … −1.5 V by default; weights from 0.5 pA and 5 % of the current above the lowest, errors scaled by the scatter; curvature = quadratic term over its error, t test with n − 3 degrees of freedom, sweeps combined with Stouffer's z | standard statistics; range and weights estimated |
+| Limits of the test | a plateau that changes with bias inside the range changes k; a feature narrower than the bias step or at the last bias is easily missed | own simulations |
+| Empty positions | up to 80 random disks (fixed seed) ≥ 6 radii from every spot; the curvature counts as found above 1.96 or their 95 % limit, whichever is larger | estimated |
+
 ## Editing, undo and keys
 
 | Value | Setting | Source |

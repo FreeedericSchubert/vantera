@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+### Added
+- Bias series of current maps (Microscopy menu, `--bias`): opens folders of Asylum `.ibw` scans of
+  one area at different bias, aligns the drift, and gives the I–V curve of each picked spot and of
+  its background, with the constant-factor test (factor k and curvature per sweep, checked at empty
+  positions of the same map). Results go to workbooks, graphs and a result table.
+
 ## 0.3.0
 ### Added
 - Figure for Publication (File ▸ Export, Graph menu): journal presets (Nature, Science, ACS, RSC,
